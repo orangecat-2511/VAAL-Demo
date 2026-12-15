@@ -1,1 +1,321 @@
-<div class="ph"><h2>Central Booking System</h2><p>Module content will be integrated here.</p></div>
+<div class="booking-page">
+
+  <div class="booking-heading">
+    <div>
+      <div class="booking-eyebrow">OPERATIONS / BOOKINGS</div>
+      <h2>Central Booking System</h2>
+      <p>Manage reservations, availability and guest stays across your portfolio.</p>
+    </div>
+
+    <button class="booking-primary" id="addBookingBtn">
+      + New booking
+    </button>
+  </div>
+
+  <div class="booking-demo-banner">
+    <span>DEMO MODE</span>
+    Airbnb and Booking.com connections are simulated.
+    No live reservations or availability updates are being transmitted.
+  </div>
+
+  <!-- Channel connections -->
+  <section class="channel-grid">
+    <div class="channel-card">
+      <div class="channel-brand">
+        <span class="channel-dot airbnb-dot"></span>
+        <strong>Airbnb</strong>
+      </div>
+      <span class="channel-status simulated">Demo connection</span>
+      <small>Last simulated sync: <b id="airbnbSync">Not synced</b></small>
+    </div>
+
+    <div class="channel-card">
+      <div class="channel-brand">
+        <span class="channel-dot booking-dot"></span>
+        <strong>Booking.com</strong>
+      </div>
+      <span class="channel-status simulated">Demo connection</span>
+      <small>Last simulated sync: <b id="bookingSync">Not synced</b></small>
+    </div>
+
+    <div class="channel-card channel-action">
+      <div>
+        <strong>Channel synchronisation</strong>
+        <small>Prototype simulation only</small>
+      </div>
+      <button class="booking-secondary" id="syncBookingsBtn">
+        ↻ Simulate sync
+      </button>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section class="booking-stats">
+    <div class="booking-stat">
+      <span>Total bookings</span>
+      <strong id="totalBookings">0</strong>
+      <small>All reservations</small>
+    </div>
+
+    <div class="booking-stat">
+      <span>Currently occupied</span>
+      <strong id="occupiedUnits">0</strong>
+      <small>Units with active stays</small>
+    </div>
+
+    <div class="booking-stat">
+      <span>Upcoming check-ins</span>
+      <strong id="upcomingCheckins">0</strong>
+      <small>Next 7 days</small>
+    </div>
+
+    <div class="booking-stat">
+      <span>Pending payments</span>
+      <strong id="pendingPayments">0</strong>
+      <small>Bookings requiring attention</small>
+    </div>
+  </section>
+
+  <!-- Calendar controls -->
+  <section class="booking-calendar-card">
+
+    <div class="calendar-toolbar">
+      <div>
+        <h3>Portfolio calendar</h3>
+        <p>View reservations across all properties and units.</p>
+      </div>
+
+      <div class="calendar-navigation">
+        <button id="previousMonth" aria-label="Previous month">‹</button>
+        <button id="todayBtn">Today</button>
+        <button id="nextMonth" aria-label="Next month">›</button>
+      </div>
+    </div>
+
+    <div class="calendar-month-heading">
+      <h3 id="calendarMonth"></h3>
+
+      <div class="calendar-legend">
+        <span><i class="legend-airbnb"></i> Airbnb</span>
+        <span><i class="legend-booking"></i> Booking.com</span>
+        <span><i class="legend-direct"></i> Direct</span>
+      </div>
+    </div>
+
+    <div class="booking-filters">
+
+      <label>
+        Property
+        <select id="propertyFilter">
+          <option value="all">All properties</option>
+        </select>
+      </label>
+
+      <label>
+        Unit
+        <select id="unitFilter">
+          <option value="all">All units</option>
+        </select>
+      </label>
+
+      <label>
+        Booking source
+        <select id="sourceFilter">
+          <option value="all">All sources</option>
+          <option value="Airbnb">Airbnb</option>
+          <option value="Booking.com">Booking.com</option>
+          <option value="Direct">Direct</option>
+        </select>
+      </label>
+
+      <label>
+        Status
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Pending">Pending</option>
+          <option value="Checked-in">Checked-in</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </label>
+
+    </div>
+
+    <div class="calendar-scroll">
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+  </section>
+
+  <!-- Upcoming reservations -->
+  <section class="booking-list-card">
+
+    <div class="booking-list-heading">
+      <div>
+        <h3>Reservations</h3>
+        <p>Bookings matching your selected filters.</p>
+      </div>
+
+      <span id="reservationCount">0 reservations</span>
+    </div>
+
+    <div class="booking-table-wrap">
+      <table class="booking-table">
+        <thead>
+          <tr>
+            <th>Guest / Booking ID</th>
+            <th>Property / Unit</th>
+            <th>Source</th>
+            <th>Stay dates</th>
+            <th>Payment</th>
+            <th>Housekeeping</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody id="bookingTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="booking-empty" id="bookingEmpty" hidden>
+      No bookings match your filters.
+    </div>
+
+  </section>
+
+  <!-- New booking modal -->
+  <div class="booking-modal-backdrop" id="bookingModal" hidden>
+
+    <div class="booking-modal" role="dialog" aria-modal="true"
+         aria-labelledby="bookingModalTitle">
+
+      <div class="booking-modal-heading">
+        <div>
+          <h3 id="bookingModalTitle">Create new booking</h3>
+          <p>Enter reservation and guest information.</p>
+        </div>
+
+        <button type="button" id="closeBookingModal"
+                class="booking-close" aria-label="Close">×</button>
+      </div>
+
+      <form id="bookingForm">
+
+        <div class="booking-form-grid">
+
+          <label>
+            Guest name *
+            <input name="guest" required placeholder="Full guest name">
+          </label>
+
+          <label>
+            Guest email
+            <input name="email" type="email" placeholder="guest@email.com">
+          </label>
+
+          <label>
+            Guest phone
+            <input name="phone" placeholder="+91 98765 43210">
+          </label>
+
+          <label>
+            Booking source *
+            <select name="source" required>
+              <option value="Direct">Direct</option>
+              <option value="Airbnb">Airbnb</option>
+              <option value="Booking.com">Booking.com</option>
+            </select>
+          </label>
+
+          <label>
+            Property *
+            <select name="property" id="formProperty" required></select>
+          </label>
+
+          <label>
+            Unit *
+            <select name="unit" id="formUnit" required></select>
+          </label>
+
+          <label>
+            Check-in *
+            <input name="checkin" type="date" required>
+          </label>
+
+          <label>
+            Check-out *
+            <input name="checkout" type="date" required>
+          </label>
+
+          <label>
+            Number of guests
+            <input name="guests" type="number" min="1" value="2">
+          </label>
+
+          <label>
+            Total booking revenue
+            <input name="revenue" type="number" min="0" step="0.01"
+                   placeholder="0.00">
+          </label>
+
+          <label>
+            Commission
+            <input name="commission" type="number" min="0" step="0.01"
+                   placeholder="0.00">
+          </label>
+
+          <label>
+            Payment status
+            <select name="payment">
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+              <option value="Partially paid">Partially paid</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+          </label>
+
+        </div>
+
+        <div class="booking-form-note" id="availabilityMessage">
+          Select a unit and dates to check availability.
+        </div>
+
+        <div class="booking-modal-actions">
+          <button type="button" class="booking-secondary"
+                  id="cancelBookingBtn">Cancel</button>
+
+          <button type="submit" class="booking-primary">
+            Create booking
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking details modal -->
+  <div class="booking-modal-backdrop" id="detailsModal" hidden>
+    <div class="booking-modal booking-details-modal"
+         role="dialog" aria-modal="true"
+         aria-labelledby="detailsTitle">
+
+      <div class="booking-modal-heading">
+        <div>
+          <h3 id="detailsTitle">Booking details</h3>
+          <p id="detailsSubtitle"></p>
+        </div>
+        <button type="button" class="booking-close"
+                id="closeDetailsModal" aria-label="Close">×</button>
+      </div>
+
+      <div id="bookingDetailsContent"></div>
+
+      <div class="booking-modal-actions" id="detailsActions"></div>
+    </div>
+  </div>
+
+  <div class="booking-toast" id="bookingToast" role="status"
+       aria-live="polite"></div>
+
+</div>
