@@ -1,0 +1,229 @@
+/* Floating AI assistant button */
+
+#ai-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 60;
+
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--color-brand);
+    color: var(--color-ink);
+
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+
+    box-shadow: 0 6px 20px rgba(245, 208, 0, 0.25);
+
+    transition:
+        transform var(--t-fast),
+        filter var(--t-fast);
+}
+
+#ai-btn svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+
+#ai-btn .lbl {
+    display: none;
+}
+
+#ai-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(.95);
+}
+
+/* AI assistant popup */
+
+#ai {
+    position: fixed;
+    right: 24px;
+    bottom: 100px;
+
+    width: 380px;
+    max-width: calc(100vw - 32px);
+
+    height: 540px;
+    max-height: calc(100vh - 120px);
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    z-index: 61;
+
+    box-shadow: 0 8px 24px rgba(23, 23, 23, .12);
+
+    animation: fade var(--t-base) ease;
+}
+
+#ai[hidden] {
+    display: none;
+}
+
+/* Assistant header */
+
+#ai header {
+    background: var(--color-ink);
+    color: #fff;
+
+    padding: var(--space-3) var(--space-4);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+#ai header .ttl {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#ai header .ai-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+
+    background: var(--color-brand);
+    color: var(--color-ink);
+
+    display: grid;
+    place-items: center;
+}
+
+#ai header small {
+    display: block;
+    color: #a3a39e;
+    font-size: 11px;
+}
+
+#ai header button {
+    background: none;
+    border: 0;
+    color: #fff;
+
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: var(--radius-sm);
+}
+
+#ai header button:hover {
+    background: #2a2a2a;
+}
+
+/* Chat conversation */
+
+#ai-log {
+    flex: 1;
+    overflow: auto;
+
+    padding: var(--space-4);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    overscroll-behavior: contain;
+}
+
+/* Chat messages */
+
+.msg {
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    max-width: 88%;
+
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.msg.bot {
+    background: var(--color-page);
+    border: 1px solid var(--color-border);
+    align-self: flex-start;
+}
+
+.msg.me {
+    background: var(--color-brand);
+    color: var(--color-ink);
+    align-self: flex-end;
+}
+
+.msg.typing {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+/* Suggested questions */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    padding: 0 var(--space-4) var(--space-3);
+}
+
+.chips button {
+    border: 1px solid var(--color-border);
+    background: #fff;
+    border-radius: 999px;
+
+    padding: 8px 12px;
+
+    font-size: var(--text-xs);
+    font-weight: 500;
+    text-align: left;
+}
+
+.chips button:hover {
+    border-color: var(--color-ink);
+}
+
+/* Message input */
+
+#ai form {
+    display: flex;
+    gap: 8px;
+
+    padding: var(--space-3);
+    border-top: 1px solid var(--color-border);
+}
+
+#ai input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    padding: 0 12px;
+    font-size: 16px;
+}
+
+#ai .btn {
+    min-height: 44px;
+    padding: 0 18px;
+}

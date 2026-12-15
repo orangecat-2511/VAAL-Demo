@@ -1,0 +1,7 @@
+:root{--color-brand:#F5D000;--color-ink:#171717;--color-olive:#303525;--color-page:#F7F7F4;--color-surface:#FFFFFF;--color-border:#ECECE8;--color-text:#262626;--color-text-muted:#737373;
+--color-success:#15803D;--color-warning:#D97706;--color-danger:#DC2626;--color-info:#2563EB;
+--font-ui:"Manrope",Arial,sans-serif;--text-xs:12px;--text-sm:13px;--text-base:14px;--text-lg:18px;--text-xl:20px;--text-page-title:28px;
+--sidebar-width:256px;--sidebar-collapsed:72px;--topbar-height:72px;--content-padding:32px;--bottom-nav-height:64px;
+--radius-sm:6px;--radius-md:10px;--radius-lg:12px;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
+--t-fast:.15s;--t-base:.2s}

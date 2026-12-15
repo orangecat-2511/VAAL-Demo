@@ -1,0 +1,381 @@
+
+/* ==============================
+   LANDING PAGE
+================================= */
+
+.vaal-home {
+    font-family: "Manrope", Arial, sans-serif;
+    color: var(--color-text);
+}
+
+
+/* ==============================
+   WELCOME SECTION
+================================= */
+
+.vaal-home .welcome {
+    max-width: 760px;
+}
+
+.vaal-home .eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.vaal-home .welcome h2 {
+    font-size: clamp(30px, 3.4vw, 42px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    margin: 10px 0;
+}
+
+.vaal-home .welcome p {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+
+/* ==============================
+   ARCHITECTURAL HERO
+================================= */
+
+.vaal-home .hero {
+    margin: 24px 0 36px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-ink);
+    border: 1px solid var(--color-ink);
+}
+
+.vaal-home .hero-media {
+    height: clamp(220px, 26vw, 380px);
+    background: var(--color-olive);
+}
+
+.vaal-home .hero-media picture,
+.vaal-home .hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.vaal-home .hero-copy {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 32px;
+    padding: 30px 32px;
+    color: #FFFFFF;
+    border-top: 2px solid var(--color-brand);
+}
+
+.vaal-home .hero-copy .eyebrow {
+    color: var(--color-brand);
+    margin-bottom: 12px;
+}
+
+.vaal-home .hero-copy h3 {
+    font-size: clamp(27px, 2.8vw, 40px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    margin: 0;
+}
+
+.vaal-home .hero-side p {
+    margin: 0 0 18px;
+    color: #D2D2CE;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.7;
+    max-width: 440px;
+}
+
+.vaal-home .hero-copy .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 12px 22px;
+    transition: background 0.2s ease;
+}
+
+.vaal-home .hero-copy .btn:hover {
+    background: #E5C300;
+}
+
+.vaal-home .hero-copy .btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ==============================
+   EXPERIENCE SECTION
+================================= */
+
+.vaal-home .experience h2 {
+    font-size: clamp(24px, 2.4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    margin: 8px 0;
+}
+
+.vaal-home .experience-intro {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+    margin: 0 0 22px;
+}
+
+
+/* ==============================
+   MATCHING FEATURE CARDS
+================================= */
+
+.vaal-home .two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.vaal-home .feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    padding: 28px;
+    min-width: 0;
+}
+
+.vaal-home .feature-icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--color-brand);
+    color: var(--color-ink);
+
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.vaal-home .feature-icon svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vaal-home .feature h3 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    margin: 0 0 10px;
+}
+
+.vaal-home .feature p {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    line-height: 1.75;
+    margin: 0 0 24px;
+    max-width: 48ch;
+}
+
+.vaal-home .feature-accent {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: var(--color-brand);
+    margin-top: auto;
+}
+
+
+/* ==============================
+   SUPER ADMIN IDENTITY
+================================= */
+
+.vaal-home .ident {
+    margin-top: 32px;
+    padding: 22px 0;
+
+    border-top: 1px solid var(--color-border);
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vaal-home .ident .avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+
+    background: var(--color-ink);
+    color: var(--color-brand);
+}
+
+.vaal-home .ident .avatar svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vaal-home .ident b {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.vaal-home .ident div span {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.vaal-home .demo-label {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+.vaal-home .home-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-top: 1px solid var(--color-border);
+
+    padding: 20px 0 60px;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+
+/* ==============================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 1100px) {
+
+    .vaal-home .hero-copy {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 26px;
+    }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
+    .vaal-home .welcome h2 {
+        font-size: 32px;
+    }
+
+    .vaal-home .welcome p {
+        font-size: 14px;
+    }
+
+    .vaal-home .hero {
+        margin: 22px 0 30px;
+    }
+
+    .vaal-home .hero-media {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .vaal-home .hero-copy {
+        padding: 22px;
+    }
+
+    .vaal-home .hero-copy h3 {
+        font-size: clamp(24px, 6.5vw, 34px);
+    }
+
+    .vaal-home .hero-side p {
+        font-size: 14px;
+    }
+
+    .vaal-home .hero-copy .btn {
+        width: 100%;
+    }
+
+    .vaal-home .two {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .vaal-home .feature {
+        padding: 22px;
+    }
+
+    .vaal-home .feature h3 {
+        font-size: 19px;
+    }
+
+    .vaal-home .ident {
+        flex-wrap: wrap;
+    }
+
+    .vaal-home .demo-label {
+        margin-left: 56px;
+    }
+
+    .vaal-home .home-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 60px;
+    }
+
+}
