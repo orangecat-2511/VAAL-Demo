@@ -1,1 +1,531 @@
-<div class="ph"><h2>Tenants</h2><p>Module content will be integrated here.</p></div>
+<div data-module="tenants">
+
+<section class="tenants-page" aria-labelledby="tenants-title">
+
+  <!-- PAGE HEADER -->
+  <div class="tenants-heading">
+    <div>
+      <div class="tenants-eyebrow">PROPERTY MANAGEMENT / TENANCY</div>
+      <h2 id="tenants-title">Tenants</h2>
+      <p class="tenants-subtitle">
+        Manage tenant records, active tenancies and rental obligations.
+      </p>
+    </div>
+
+    <div class="tenants-heading-actions">
+      <button class="t-btn t-btn-secondary" type="button" id="tenant-export">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/>
+        </svg>
+        Export
+      </button>
+
+      <button class="t-btn t-btn-primary" type="button" id="tenant-add">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Create tenant record
+      </button>
+    </div>
+  </div>
+
+  <!-- DEMO NOTICE -->
+  <div class="tenants-demo-note" role="note">
+    <span class="t-note-mark">i</span>
+    <span>
+      <strong>DEMO ENVIRONMENT</strong> —
+      Tenant details, lease records and balances are illustrative sample data.
+    </span>
+  </div>
+
+  <!-- TENANT SUMMARY -->
+  <section class="tenant-summary" aria-label="Tenant portfolio summary">
+
+    <article class="tenant-summary-lead">
+      <span class="t-summary-kicker">TENANCY OVERVIEW</span>
+      <strong class="t-summary-value" id="tenant-total">08</strong>
+      <span class="t-summary-label">Registered tenant records</span>
+      <span class="t-summary-foot">
+        Across the managed residential portfolio
+      </span>
+    </article>
+
+    <div class="tenant-summary-stat">
+      <span class="t-stat-label">Active tenancies</span>
+      <strong id="tenant-active">05</strong>
+      <span class="t-stat-foot">
+        <i class="t-stat-dot is-green"></i>
+        Current agreements
+      </span>
+    </div>
+
+    <div class="tenant-summary-stat">
+      <span class="t-stat-label">Leases expiring soon</span>
+      <strong id="tenant-expiring">02</strong>
+      <span class="t-stat-foot">
+        <i class="t-stat-dot is-amber"></i>
+        Next 60 days
+      </span>
+    </div>
+
+    <div class="tenant-summary-stat">
+      <span class="t-stat-label">Accounts with arrears</span>
+      <strong id="tenant-arrears">03</strong>
+      <span class="t-stat-foot">
+        <i class="t-stat-dot is-red"></i>
+        Require follow-up
+      </span>
+    </div>
+
+  </section>
+
+  <!-- TENANT DIRECTORY -->
+  <section class="tenant-workspace" aria-label="Tenant directory">
+
+    <div class="tenant-directory-head">
+      <div>
+        <div class="tenants-eyebrow">RECORDS</div>
+        <h3>Tenant directory</h3>
+        <p>Search and review tenant and tenancy information.</p>
+      </div>
+
+      <div class="tenant-result-count" id="tenant-result-count">
+        8 records
+      </div>
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+    <div class="tenant-controls">
+
+      <label class="tenant-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-4-4"/>
+        </svg>
+
+        <input
+          id="tenant-search"
+          type="search"
+          placeholder="Search name, tenant ID, email or unit"
+          autocomplete="off"
+        >
+      </label>
+
+      <label class="tenant-filter-label" for="tenant-property-filter">
+        Property
+      </label>
+
+      <select id="tenant-property-filter" class="tenant-select">
+        <option value="all">All properties</option>
+        <option value="Riverside Court">Riverside Court</option>
+        <option value="The Olive Residences">The Olive Residences</option>
+        <option value="Parkview Apartments">Parkview Apartments</option>
+        <option value="Westlands Heights">Westlands Heights</option>
+      </select>
+
+      <label class="tenant-filter-label" for="tenant-status-filter">
+        Tenancy status
+      </label>
+
+      <select id="tenant-status-filter" class="tenant-select">
+        <option value="all">All statuses</option>
+        <option value="Active">Active</option>
+        <option value="Expiring">Expiring</option>
+        <option value="Pending">Pending</option>
+        <option value="Ended">Ended</option>
+      </select>
+
+    </div>
+
+    <!-- DIRECTORY TABS -->
+    <div class="tenant-tabs" role="group" aria-label="Filter tenant records">
+
+      <button
+        type="button"
+        class="tenant-tab is-active"
+        data-tenant-tab="all"
+        aria-pressed="true"
+      >
+        All tenants <span id="tab-all">8</span>
+      </button>
+
+      <button
+        type="button"
+        class="tenant-tab"
+        data-tenant-tab="Active"
+        aria-pressed="false"
+      >
+        Active
+      </button>
+
+      <button
+        type="button"
+        class="tenant-tab"
+        data-tenant-tab="Expiring"
+        aria-pressed="false"
+      >
+        Expiring
+      </button>
+
+      <button
+        type="button"
+        class="tenant-tab"
+        data-tenant-tab="arrears"
+        aria-pressed="false"
+      >
+        Payment overdue
+      </button>
+
+    </div>
+
+    <!-- TENANT TABLE -->
+    <div class="tenant-table-wrap">
+
+      <table class="tenant-table">
+
+        <thead>
+          <tr>
+            <th scope="col">Tenant</th>
+            <th scope="col">Property / Unit</th>
+            <th scope="col">Lease period</th>
+            <th scope="col">Monthly rent</th>
+            <th scope="col">Account balance</th>
+            <th scope="col">Status</th>
+            <th scope="col">
+              <span class="sr-only">Actions</span>
+            </th>
+          </tr>
+        </thead>
+
+        <tbody id="tenant-rows"></tbody>
+
+      </table>
+
+      <!-- EMPTY STATE -->
+      <div class="tenant-empty" id="tenant-empty" hidden>
+        <span class="tenant-empty-icon">⌕</span>
+
+        <strong>No tenant records found</strong>
+
+        <p>Try changing your search or filters.</p>
+
+        <button
+          type="button"
+          class="t-btn t-btn-secondary"
+          id="tenant-clear-filters"
+        >
+          Clear filters
+        </button>
+      </div>
+
+    </div>
+
+    <!-- TABLE FOOTER -->
+    <div class="tenant-table-footer">
+      <span id="tenant-table-caption">
+        Showing 8 tenant records
+      </span>
+
+      <span>Sample records · Updated for demonstration</span>
+    </div>
+
+  </section>
+
+  <!-- LOWER INSIGHT SECTIONS -->
+  <section class="tenant-lower-grid">
+
+    <!-- LEASE ATTENTION -->
+    <article class="tenant-insight">
+
+      <div class="tenant-insight-top">
+        <div>
+          <div class="tenants-eyebrow">TENANCY ADMINISTRATION</div>
+          <h3>Lease attention</h3>
+        </div>
+
+        <span class="tenant-insight-icon">⌁</span>
+      </div>
+
+      <p>
+        Keep upcoming lease events visible so renewals and move-out
+        processes can be prepared in good time.
+      </p>
+
+      <div
+        class="tenant-attention-list"
+        id="tenant-lease-attention"
+      ></div>
+
+    </article>
+
+    <!-- PAYMENT FOLLOW-UP -->
+    <article class="tenant-insight tenant-insight-muted">
+
+      <div class="tenant-insight-top">
+        <div>
+          <div class="tenants-eyebrow">RENTAL MANAGEMENT</div>
+          <h3>Payment follow-up</h3>
+        </div>
+
+        <span class="tenant-insight-icon">↗</span>
+      </div>
+
+      <p>
+        Outstanding balances are shown against the relevant tenancy
+        record. Payment recording and reconciliation belong in the
+        Finance workflow.
+      </p>
+
+      <div class="tenant-followup-total">
+        <span>Illustrative arrears balance</span>
+        <strong id="tenant-arrears-total">KES 0</strong>
+      </div>
+
+      <button
+        type="button"
+        class="t-text-action"
+        id="tenant-show-arrears"
+      >
+        Review overdue accounts <span>→</span>
+      </button>
+
+    </article>
+
+  </section>
+
+</section>
+
+
+<!-- =========================================
+     TENANT PROFILE DRAWER
+========================================= -->
+
+<div
+  class="tenant-overlay"
+  id="tenant-profile-overlay"
+  hidden
+>
+
+  <aside
+    class="tenant-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tenant-profile-title"
+  >
+
+    <div class="tenant-drawer-head">
+
+      <div>
+        <span class="tenants-eyebrow">TENANT RECORD</span>
+        <h2 id="tenant-profile-title">Tenant profile</h2>
+      </div>
+
+      <button
+        type="button"
+        class="tenant-close"
+        data-tenant-close
+        aria-label="Close tenant profile"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <div
+      id="tenant-profile-content"
+      class="tenant-profile-content"
+    ></div>
+
+  </aside>
+
+</div>
+
+
+<!-- =========================================
+     CREATE TENANT MODAL
+========================================= -->
+
+<div
+  class="tenant-overlay"
+  id="tenant-modal-overlay"
+  hidden
+>
+
+  <section
+    class="tenant-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tenant-modal-title"
+  >
+
+    <div class="tenant-drawer-head">
+
+      <div>
+        <span class="tenants-eyebrow">TENANCY ADMINISTRATION</span>
+        <h2 id="tenant-modal-title">Create tenant record</h2>
+      </div>
+
+      <button
+        type="button"
+        class="tenant-close"
+        data-tenant-close
+        aria-label="Close form"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <p class="tenant-modal-intro">
+      Add the tenant's basic details and initial tenancy information.
+      This demonstration does not submit data to a backend.
+    </p>
+
+    <!-- TENANT CREATION FORM -->
+    <form id="tenant-create-form">
+
+      <div class="tenant-form-grid">
+
+        <label class="tenant-field tenant-field-wide">
+          Full name
+          <input
+            name="name"
+            required
+            maxlength="90"
+            placeholder="Enter tenant's full name"
+          >
+        </label>
+
+        <label class="tenant-field">
+          Email address
+          <input
+            name="email"
+            type="email"
+            required
+            placeholder="name@example.com"
+          >
+        </label>
+
+        <label class="tenant-field">
+          Phone number
+          <input
+            name="phone"
+            type="tel"
+            required
+            placeholder="+254 7XX XXX XXX"
+          >
+        </label>
+
+        <label class="tenant-field">
+          Property
+          <select name="property" required>
+            <option value="">Select property</option>
+            <option>Riverside Court</option>
+            <option>The Olive Residences</option>
+            <option>Parkview Apartments</option>
+            <option>Westlands Heights</option>
+          </select>
+        </label>
+
+        <label class="tenant-field">
+          Unit
+          <input
+            name="unit"
+            required
+            placeholder="e.g. A-204"
+          >
+        </label>
+
+        <label class="tenant-field">
+          Lease commencement
+          <input
+            name="start"
+            type="date"
+            required
+          >
+        </label>
+
+        <label class="tenant-field">
+          Lease expiry
+          <input
+            name="end"
+            type="date"
+            required
+          >
+        </label>
+
+        <label class="tenant-field">
+          Monthly rent (KES)
+          <input
+            name="rent"
+            type="number"
+            min="1"
+            step="1"
+            required
+            placeholder="e.g. 85000"
+          >
+        </label>
+
+        <label class="tenant-field">
+          Security deposit (KES)
+          <input
+            name="deposit"
+            type="number"
+            min="0"
+            step="1"
+            placeholder="e.g. 85000"
+          >
+        </label>
+
+      </div>
+
+      <!-- DOCUMENT NOTICE -->
+      <div class="tenant-form-note">
+
+        <strong>KYC and agreement documents</strong>
+
+        <span>
+          Document upload, identity verification and digital
+          signatures are not connected in this front-end demonstration.
+        </span>
+
+      </div>
+
+      <!-- FORM ACTIONS -->
+      <div class="tenant-form-actions">
+
+        <button
+          type="button"
+          class="t-btn t-btn-secondary"
+          data-tenant-close
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="t-btn t-btn-primary"
+        >
+          Create tenant record
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+</div>
+
+
+<!-- =========================================
+     TOAST NOTIFICATION
+========================================= -->
+
+<div
+  class="tenant-toast"
+  id="tenant-toast"
+  role="status"
+  aria-live="polite"
+></div>
+</div>
