@@ -1,1 +1,541 @@
-/* Scope every rule: [data-module="landlords"] .your-class { } */
+
+[data-module="landlords"] {
+  --lm-yellow: #F5D000;
+  --lm-charcoal: #171717;
+  --lm-olive: #303525;
+  --lm-bg: #F7F7F4;
+  --lm-border: #ECECE8;
+  --lm-muted: #737373;
+  --lm-text: #262626;
+  color: var(--lm-text);
+  font-family: 'Manrope', sans-serif;
+  padding: 28px 32px 48px;
+  background: var(--lm-bg);
+  min-height: 100%;
+}
+
+[data-module="landlords"] * { box-sizing: border-box; }
+
+[data-module="landlords"] button,
+[data-module="landlords"] input,
+[data-module="landlords"] select {
+  font: inherit;
+}
+
+[data-module="landlords"] button { cursor: pointer; }
+
+[data-module="landlords"] .landlords-header,
+[data-module="landlords"] .lm-section-heading,
+[data-module="landlords"] .lm-card-heading,
+[data-module="landlords"] .lm-modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+[data-module="landlords"] .landlords-header { margin-bottom: 25px; }
+
+[data-module="landlords"] .landlords-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #8B7A00;
+}
+
+[data-module="landlords"] h1 {
+  font-size: 28px;
+  margin: 5px 0;
+  letter-spacing: -1px;
+}
+
+[data-module="landlords"] h2 {
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+
+[data-module="landlords"] h3 {
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+[data-module="landlords"] p {
+  color: var(--lm-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+[data-module="landlords"] .landlords-header-actions {
+  display: flex;
+  gap: 9px;
+}
+
+[data-module="landlords"] .lm-btn {
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+[data-module="landlords"] .lm-btn-primary {
+  background: var(--lm-yellow);
+  color: var(--lm-charcoal);
+}
+
+[data-module="landlords"] .lm-btn-primary:hover { background: #E4C300; }
+
+[data-module="landlords"] .lm-btn-secondary {
+  background: white;
+  border-color: var(--lm-border);
+  color: var(--lm-text);
+}
+
+[data-module="landlords"] .lm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+[data-module="landlords"] .lm-stat,
+[data-module="landlords"] .lm-finance-card,
+[data-module="landlords"] .lm-card {
+  background: white;
+  border: 1px solid var(--lm-border);
+  border-radius: 11px;
+}
+
+[data-module="landlords"] .lm-stat {
+  padding: 17px;
+}
+
+[data-module="landlords"] .lm-stat span,
+[data-module="landlords"] .lm-finance-card span {
+  display: block;
+  color: var(--lm-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+[data-module="landlords"] .lm-stat strong {
+  display: block;
+  font-size: 25px;
+  margin: 9px 0 3px;
+  letter-spacing: -.7px;
+}
+
+[data-module="landlords"] .lm-stat small,
+[data-module="landlords"] .lm-finance-card small {
+  color: var(--lm-muted);
+  font-size: 10px;
+}
+
+[data-module="landlords"] .lm-financial-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--lm-olive);
+  color: white;
+  padding: 19px 22px;
+  border-radius: 11px;
+  margin-bottom: 20px;
+}
+
+[data-module="landlords"] .lm-financial-banner span:first-child {
+  color: var(--lm-yellow);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+[data-module="landlords"] .lm-financial-banner h3 {
+  font-size: 16px;
+  margin: 6px 0;
+}
+
+[data-module="landlords"] .lm-financial-banner p {
+  color: #D3D3CD;
+  max-width: 650px;
+  line-height: 1.6;
+}
+
+[data-module="landlords"] .lm-separation-badge {
+  background: rgba(245,208,0,.13);
+  border: 1px solid rgba(245,208,0,.4);
+  color: var(--lm-yellow);
+  border-radius: 30px;
+  padding: 8px 12px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+[data-module="landlords"] .lm-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--lm-border);
+  margin-bottom: 22px;
+  overflow-x: auto;
+}
+
+[data-module="landlords"] .lm-tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 12px 2px;
+  color: var(--lm-muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-module="landlords"] .lm-tabs button.active {
+  color: var(--lm-charcoal);
+  border-bottom-color: var(--lm-yellow);
+}
+
+[data-module="landlords"] .lm-panel { display: none; }
+[data-module="landlords"] .lm-panel.active { display: block; }
+
+[data-module="landlords"] .lm-section-heading { margin-bottom: 17px; }
+
+[data-module="landlords"] .lm-section-heading select,
+[data-module="landlords"] .lm-toolbar select,
+[data-module="landlords"] .lm-toolbar input,
+[data-module="landlords"] #lmSearch {
+  min-height: 40px;
+  border: 1px solid var(--lm-border);
+  border-radius: 7px;
+  background: white;
+  color: var(--lm-text);
+  padding: 0 11px;
+  font-size: 11px;
+  outline: none;
+}
+
+[data-module="landlords"] .lm-finance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+[data-module="landlords"] .lm-finance-card { padding: 17px; }
+
+[data-module="landlords"] .lm-finance-card strong {
+  display: block;
+  font-size: 21px;
+  margin: 11px 0 5px;
+  overflow-wrap: anywhere;
+}
+
+[data-module="landlords"] .lm-card {
+  padding: 18px;
+  margin-bottom: 17px;
+}
+
+[data-module="landlords"] .lm-card-heading { margin-bottom: 16px; }
+
+[data-module="landlords"] .lm-text-btn {
+  background: none;
+  border: 0;
+  color: #756300;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+[data-module="landlords"] .lm-table-wrap { overflow-x: auto; }
+
+[data-module="landlords"] table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+[data-module="landlords"] th {
+  background: #FAFAF8;
+  color: var(--lm-muted);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-weight: 800;
+  padding: 12px 11px;
+}
+
+[data-module="landlords"] td {
+  border-top: 1px solid #F0F0EC;
+  padding: 13px 11px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+[data-module="landlords"] td strong { font-size: 11px; }
+[data-module="landlords"] td small {
+  display: block;
+  color: var(--lm-muted);
+  margin-top: 4px;
+  font-size: 10px;
+}
+
+[data-module="landlords"] .lm-status {
+  display: inline-flex;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+  background: #F3F4F2;
+  color: #555;
+}
+
+[data-module="landlords"] .lm-status.paid,
+[data-module="landlords"] .lm-status.approved,
+[data-module="landlords"] .lm-status.reconciled,
+[data-module="landlords"] .lm-status.active {
+  background: #E9F6ED;
+  color: #15803D;
+}
+
+[data-module="landlords"] .lm-status.pending,
+[data-module="landlords"] .lm-status.scheduled {
+  background: #FFF4D9;
+  color: #946200;
+}
+
+[data-module="landlords"] .lm-status.rejected,
+[data-module="landlords"] .lm-status.inactive {
+  background: #FCEAEA;
+  color: #B42318;
+}
+
+[data-module="landlords"] .lm-action-btn {
+  border: 1px solid var(--lm-border);
+  background: white;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+[data-module="landlords"] .lm-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+[data-module="landlords"] .lm-toolbar input { flex: 1; }
+
+[data-module="landlords"] .lm-info-note {
+  background: #FFFBE5;
+  border: 1px solid #F0E5A7;
+  border-radius: 8px;
+  padding: 13px 15px;
+  color: #655500;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+[data-module="landlords"] .lm-workflow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid var(--lm-border);
+  background: white;
+  border-radius: 9px;
+  margin-bottom: 17px;
+}
+
+[data-module="landlords"] .lm-workflow span {
+  background: #F5F5F1;
+  padding: 7px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+[data-module="landlords"] .lm-workflow i {
+  font-style: normal;
+  color: #A49A5B;
+  font-size: 11px;
+}
+
+[data-module="landlords"] .lm-workflow-detail {
+  font-size: 11px;
+  color: var(--lm-muted);
+  line-height: 1.8;
+}
+
+[data-module="landlords"] .lm-workflow-detail ol { padding-left: 20px; }
+
+[data-module="landlords"] .lm-audit-list {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-module="landlords"] .lm-audit-item {
+  border-top: 1px solid var(--lm-border);
+  padding: 12px 0;
+  font-size: 11px;
+}
+
+[data-module="landlords"] .lm-audit-item small {
+  display: block;
+  color: var(--lm-muted);
+  margin-top: 5px;
+}
+
+[data-module="landlords"] .lm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(15,15,15,.55);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+[data-module="landlords"] .lm-modal[hidden] { display: none; }
+
+[data-module="landlords"] .lm-modal-box {
+  width: min(540px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+[data-module="landlords"] .lm-modal-heading {
+  margin-bottom: 18px;
+}
+
+[data-module="landlords"] .lm-close {
+  border: 0;
+  background: #F3F3F0;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 19px;
+}
+
+[data-module="landlords"] form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+[data-module="landlords"] form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+[data-module="landlords"] form input,
+[data-module="landlords"] form select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--lm-border);
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 11px;
+  background: white;
+}
+
+[data-module="landlords"] form label:has(select[multiple]),
+[data-module="landlords"] .lm-calculation,
+[data-module="landlords"] .lm-modal-actions {
+  grid-column: 1 / -1;
+}
+
+[data-module="landlords"] form select[multiple] { min-height: 100px; }
+
+[data-module="landlords"] .lm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+[data-module="landlords"] .lm-calculation {
+  background: #F7F7F4;
+  border: 1px solid var(--lm-border);
+  border-radius: 8px;
+  padding: 13px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+[data-module="landlords"] .lm-toast {
+  position: fixed;
+  z-index: 11000;
+  bottom: 25px;
+  right: 25px;
+  background: #222;
+  color: white;
+  padding: 12px 17px;
+  border-radius: 7px;
+  font-size: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+[data-module="landlords"] .lm-toast.show { opacity: 1; }
+
+[data-module="landlords"] .lm-empty {
+  text-align: center;
+  color: var(--lm-muted);
+  padding: 25px;
+  font-size: 12px;
+}
+
+[data-module="landlords"] .lm-statement-preview {
+  line-height: 1.8;
+  font-size: 12px;
+}
+
+[data-module="landlords"] .lm-statement-preview h3 { margin-bottom: 12px; }
+
+@media (max-width: 1050px) {
+  [data-module="landlords"] .lm-stats,
+  [data-module="landlords"] .lm-finance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  [data-module="landlords"] { padding: 18px 13px 35px; }
+  [data-module="landlords"] .landlords-header,
+  [data-module="landlords"] .lm-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  [data-module="landlords"] .landlords-header-actions { width: 100%; }
+  [data-module="landlords"] .landlords-header-actions button { flex: 1; }
+  [data-module="landlords"] .lm-stats,
+  [data-module="landlords"] .lm-finance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  [data-module="landlords"] .lm-stat,
+  [data-module="landlords"] .lm-finance-card { padding: 12px; }
+  [data-module="landlords"] .lm-stat strong { font-size: 21px; }
+  [data-module="landlords"] .lm-finance-card strong { font-size: 17px; }
+  [data-module="landlords"] .lm-financial-banner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  [data-module="landlords"] form { grid-template-columns: 1fr; }
+  [data-module="landlords"] form label,
+  [data-module="landlords"] .lm-calculation,
+  [data-module="landlords"] .lm-modal-actions { grid-column: 1; }
+  [data-module="landlords"] .lm-toolbar { flex-wrap: wrap; }
+  [data-module="landlords"] .lm-toolbar > * { min-width: 100%; }
+}
