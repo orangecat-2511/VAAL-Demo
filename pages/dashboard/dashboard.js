@@ -1,10 +1,10 @@
 const currencyRates = {
   INR: { rate: 1, locale: 'en-IN', currency: 'INR' },
-  USD: { rate: 0.012, locale: 'en-US', currency: 'USD' },
-  EUR: { rate: 0.011, locale: 'de-DE', currency: 'EUR' },
-  GBP: { rate: 0.0095, locale: 'en-GB', currency: 'GBP' },
-  KES: { rate: 1.55, locale: 'en-KE', currency: 'KES' },
-  AED: { rate: 0.044, locale: 'en-AE', currency: 'AED' }
+  USD: { rate: 0.007669 / 0.7058, locale: 'en-US', currency: 'USD' },
+  EUR: { rate: 0.007139 / 0.7058, locale: 'de-DE', currency: 'EUR' },
+  GBP: { rate: 0.005983 / 0.7058, locale: 'en-GB', currency: 'GBP' },
+  KES: { rate: 1 / 0.7058, locale: 'en-KE', currency: 'KES' },
+  AED: { rate: 0.02817 / 0.7058, locale: 'en-AE', currency: 'AED' }
 };
 
 export function init(container, ctx) {
