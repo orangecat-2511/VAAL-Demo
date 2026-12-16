@@ -7,328 +7,664 @@
       <h1>Landlords</h1>
       <p>Manage landlord accounts, monthly statements and remittances.</p>
     </div>
+
     <div class="landlords-header-actions">
-      <button class="lm-btn lm-btn-secondary" id="lmExport">Export data</button>
-      <button class="lm-btn lm-btn-primary" id="lmAddLandlord">+ Add landlord</button>
+      <button class="lm-btn lm-btn-secondary" id="lmExport">
+        Export data
+      </button>
+
+      <button class="lm-btn lm-btn-primary" id="lmAddLandlord">
+        + Add landlord
+      </button>
     </div>
   </div>
 
   <div class="lm-stats">
+
     <article class="lm-stat">
       <span>Total landlords</span>
       <strong id="lmTotalLandlords">0</strong>
       <small>Registered accounts</small>
     </article>
+
     <article class="lm-stat">
       <span>Properties allocated</span>
       <strong id="lmProperties">0</strong>
       <small>Unique properties</small>
     </article>
+
     <article class="lm-stat">
       <span>Pending approvals</span>
       <strong id="lmPendingApprovals">0</strong>
-      <small>Awaiting checker</small>
+      <small>Awaiting approval in Finance</small>
     </article>
+
     <article class="lm-stat">
       <span>Unpaid remittances</span>
-      <strong id="lmUnpaid">₹0</strong>
-      <small>Outstanding payable</small>
+      <strong id="lmUnpaid">KSh 0</strong>
+      <small>Prepared outstanding payouts</small>
     </article>
+
   </div>
 
   <div class="lm-financial-banner">
     <div>
       <span>FINANCIAL SEPARATION</span>
+
       <h3>Landlord funds are not VAAL revenue</h3>
-      <p>Rental collections held on behalf of landlords are tracked separately from VAAL management fees and operating expenses.</p>
+
+      <p>
+        Rental collections held on behalf of landlords are tracked
+        separately from VAAL management fees and operating expenses.
+      </p>
     </div>
-    <span class="lm-separation-badge">Separate ledgers</span>
+
+    <span class="lm-separation-badge">
+      Separate ledgers
+    </span>
   </div>
 
   <nav class="lm-tabs" aria-label="Landlord sections">
-    <button class="active" data-tab="overview">Overview</button>
-    <button data-tab="directory">Landlord directory</button>
-    <button data-tab="statements">Statements</button>
-    <button data-tab="remittances">Remittances</button>
-    <button data-tab="approvals">Approvals & audit</button>
+
+    <button class="active" data-tab="overview">
+      Overview
+    </button>
+
+    <button data-tab="directory">
+      Landlord directory
+    </button>
+
+    <button data-tab="statements">
+      Statements
+    </button>
+
+    <button data-tab="remittances">
+      Remittances
+    </button>
+
+    <button data-tab="approvals">
+      Approvals &amp; audit
+    </button>
+
   </nav>
 
+  <!-- OVERVIEW -->
+
   <section class="lm-panel active" id="lmPanelOverview">
+
     <div class="lm-section-heading">
       <div>
         <h2>Financial overview</h2>
         <p>Portfolio-wide landlord financial position.</p>
       </div>
+
       <select id="lmCurrency" aria-label="Display currency">
         <option value="INR">INR (₹)</option>
         <option value="USD">USD ($)</option>
         <option value="EUR">EUR (€)</option>
         <option value="GBP">GBP (£)</option>
         <option value="AED">AED</option>
-        <option value="KES">KES</option>
+        <option value="KES" selected>KES (KSh)</option>
       </select>
     </div>
 
     <div class="lm-finance-grid">
+
       <article class="lm-finance-card">
         <span>Rental / booking collections</span>
-        <strong id="lmCollections">₹0</strong>
-        <small>Funds received for landlords</small>
+        <strong id="lmCollections">KSh 0</strong>
+        <small>Recorded receipts in Finance</small>
       </article>
+
       <article class="lm-finance-card">
         <span>VAAL management fees</span>
-        <strong id="lmFees">₹0</strong>
-        <small>VAAL-earned revenue</small>
+        <strong id="lmFees">KSh 0</strong>
+        <small>Fees calculated on prepared payouts</small>
       </article>
+
       <article class="lm-finance-card">
-        <span>Approved maintenance</span>
-        <strong id="lmMaintenance">₹0</strong>
-        <small>Landlord expense deductions</small>
+        <span>Maintenance deductions</span>
+        <strong id="lmMaintenance">KSh 0</strong>
+        <small>Recorded landlord expense deductions</small>
       </article>
+
       <article class="lm-finance-card">
         <span>Net landlord payable</span>
-        <strong id="lmNetPayable">₹0</strong>
-        <small>After applicable deductions</small>
+        <strong id="lmNetPayable">KSh 0</strong>
+        <small>Prepared payouts awaiting payment</small>
       </article>
+
     </div>
 
     <div class="lm-card">
+
       <div class="lm-card-heading">
         <div>
           <h3>Recent remittances</h3>
-          <p>Latest landlord payment activity.</p>
+          <p>Latest landlord remittance activity from Finance.</p>
         </div>
-        <button class="lm-text-btn" data-go-tab="remittances">View all →</button>
+
+        <button class="lm-text-btn" data-go-tab="remittances">
+          View all →
+        </button>
       </div>
+
       <div class="lm-table-wrap">
         <table>
           <thead>
-            <tr><th>Landlord</th><th>Period</th><th>Net payable</th><th>Status</th></tr>
+            <tr>
+              <th>Landlord</th>
+              <th>Period</th>
+              <th>Net payable</th>
+              <th>Status</th>
+            </tr>
           </thead>
+
           <tbody id="lmRecentRemittances"></tbody>
         </table>
       </div>
+
     </div>
+
   </section>
 
+  <!-- LANDLORD DIRECTORY -->
+
   <section class="lm-panel" id="lmPanelDirectory">
+
     <div class="lm-section-heading">
       <div>
         <h2>Landlord directory</h2>
-        <p>Landlord profiles, property allocations and contractual fee structures.</p>
+
+        <p>
+          Landlord profiles, property allocations and contractual fee structures.
+        </p>
       </div>
-      <button class="lm-btn lm-btn-primary" id="lmAddLandlord2">+ Add landlord</button>
+
+      <button class="lm-btn lm-btn-primary" id="lmAddLandlord2">
+        + Add landlord
+      </button>
     </div>
+
     <div class="lm-toolbar">
-      <input type="search" id="lmSearch" placeholder="Search landlord or property...">
+
+      <input
+        type="search"
+        id="lmSearch"
+        placeholder="Search landlord or property..."
+      >
+
       <select id="lmStatusFilter">
         <option value="all">All statuses</option>
         <option value="Active">Active</option>
         <option value="Inactive">Inactive</option>
       </select>
+
     </div>
+
     <div class="lm-card lm-table-wrap">
+
       <table>
         <thead>
           <tr>
-            <th>Landlord</th><th>Contact</th><th>Properties / units</th>
-            <th>Fee structure</th><th>Status</th><th>Action</th>
+            <th>Landlord</th>
+            <th>Contact</th>
+            <th>Properties / units</th>
+            <th>Fee structure</th>
+            <th>Status</th>
+            <th>Action</th>
           </tr>
         </thead>
+
         <tbody id="lmLandlordTable"></tbody>
       </table>
-      <div class="lm-empty" id="lmLandlordEmpty" hidden>No landlords found.</div>
+
+      <div class="lm-empty" id="lmLandlordEmpty" hidden>
+        No landlords found.
+      </div>
+
     </div>
+
   </section>
 
+  <!-- STATEMENTS -->
+
   <section class="lm-panel" id="lmPanelStatements">
+
     <div class="lm-section-heading">
+
       <div>
         <h2>Monthly statements</h2>
-        <p>Generate a complete monthly landlord financial statement.</p>
+
+        <p>
+          Generate monthly landlord statements from Finance remittance records.
+        </p>
       </div>
-      <button class="lm-btn lm-btn-primary" id="lmGenerateStatement">Generate statement</button>
+
+      <button
+        class="lm-btn lm-btn-primary"
+        id="lmGenerateStatement"
+      >
+        Generate statement
+      </button>
+
     </div>
+
     <div class="lm-info-note">
-      Statements include opening balance, rental income, management fees, approved maintenance, contractual deductions, taxes, net payable and closing balance.
+      Statements include opening balance, allocated rental and booking
+      receipts, management fees, maintenance deductions, contractual
+      deductions, taxes, remittances paid and closing balance.
+      Unallocated receipts are not included in these demo statements.
     </div>
+
     <div class="lm-toolbar">
+
       <select id="lmStatementLandlord"></select>
+
       <input type="month" id="lmStatementMonth">
+
     </div>
+
     <div class="lm-card">
+
       <div class="lm-card-heading">
         <div>
           <h3>Statement records</h3>
           <p>Generated monthly statements.</p>
         </div>
       </div>
+
       <div class="lm-table-wrap">
+
         <table>
           <thead>
-            <tr><th>Statement ID</th><th>Landlord</th><th>Period</th><th>Revenue</th><th>Net payable</th><th>Action</th></tr>
+            <tr>
+              <th>Statement ID</th>
+              <th>Landlord</th>
+              <th>Period</th>
+              <th>Allocated receipts</th>
+              <th>Net payable</th>
+              <th>Action</th>
+            </tr>
           </thead>
+
           <tbody id="lmStatementTable"></tbody>
         </table>
+
       </div>
+
     </div>
-    <div class="lm-card lm-statement-preview" id="lmStatementPreview" hidden></div>
+
+    <div
+      class="lm-card lm-statement-preview"
+      id="lmStatementPreview"
+      hidden
+    ></div>
+
   </section>
 
+  <!-- REMITTANCES -->
+
   <section class="lm-panel" id="lmPanelRemittances">
+
     <div class="lm-section-heading">
+
       <div>
         <h2>Remittance management</h2>
-        <p>Prepare, approve, pay and reconcile landlord remittances.</p>
+
+        <p>
+          Track landlord remittances, payment statuses and
+          reconciliation records from Finance.
+        </p>
       </div>
-      <button class="lm-btn lm-btn-primary" id="lmNewRemittance">+ Prepare remittance</button>
+
+      <button
+        class="lm-btn lm-btn-primary"
+        id="lmNewRemittance"
+      >
+        Go to Finance
+      </button>
+
     </div>
 
     <div class="lm-workflow">
-      <span>1. Record revenue</span><i>→</i>
-      <span>2. Confirm funds</span><i>→</i>
-      <span>3. Calculate fees</span><i>→</i>
-      <span>4. Deduct expenses</span><i>→</i>
-      <span>5. Calculate payable</span><i>→</i>
-      <span>6. Generate statement</span><i>→</i>
-      <span>7. Approve</span><i>→</i>
-      <span>8. Pay & reconcile</span><i>→</i>
+
+      <span>1. Record revenue</span>
+      <i>→</i>
+
+      <span>2. Confirm funds</span>
+      <i>→</i>
+
+      <span>3. Calculate fees</span>
+      <i>→</i>
+
+      <span>4. Deduct expenses</span>
+      <i>→</i>
+
+      <span>5. Calculate payable</span>
+      <i>→</i>
+
+      <span>6. Generate statement</span>
+      <i>→</i>
+
+      <span>7. Approve</span>
+      <i>→</i>
+
+      <span>8. Pay &amp; reconcile</span>
+      <i>→</i>
+
       <span>9. Issue advice</span>
+
     </div>
 
     <div class="lm-toolbar">
+
       <select id="lmRemittanceFilter">
-        <option value="all">All remittance statuses</option>
-        <option value="Draft">Draft</option>
-        <option value="Pending approval">Pending approval</option>
-        <option value="Approved">Approved</option>
-        <option value="Scheduled">Scheduled</option>
-        <option value="Paid">Paid</option>
-        <option value="Reconciled">Reconciled</option>
-        <option value="Rejected">Rejected</option>
+
+        <option value="all">
+          All remittance statuses
+        </option>
+
+        <option value="Draft">
+          Draft
+        </option>
+
+        <option value="Pending approval">
+          Pending approval
+        </option>
+
+        <option value="Approved">
+          Approved
+        </option>
+
+        <option value="Scheduled">
+          Scheduled
+        </option>
+
+        <option value="Paid">
+          Paid
+        </option>
+
+        <option value="Reconciled">
+          Reconciled
+        </option>
+
+        <option value="Rejected">
+          Rejected
+        </option>
+
       </select>
+
     </div>
 
     <div class="lm-card lm-table-wrap">
+
       <table>
         <thead>
           <tr>
-            <th>Remittance ID</th><th>Landlord</th><th>Period</th>
-            <th>Net payable</th><th>Payment date</th><th>Status</th><th>Action</th>
+            <th>Remittance ID</th>
+            <th>Landlord</th>
+            <th>Period</th>
+            <th>Net payable</th>
+            <th>Payment date</th>
+            <th>Status</th>
+            <th>Action</th>
           </tr>
         </thead>
+
         <tbody id="lmRemittanceTable"></tbody>
       </table>
+
     </div>
 
     <div class="lm-card">
+
       <div class="lm-card-heading">
+
         <div>
           <h3>Remittance workflow tracker</h3>
-          <p>Each remittance records its processing stages and transaction reference.</p>
+
+          <p>
+            Each remittance records its processing stages
+            and transaction reference.
+          </p>
         </div>
+
       </div>
-      <div id="lmWorkflowDetail" class="lm-workflow-detail">
+
+      <div
+        id="lmWorkflowDetail"
+        class="lm-workflow-detail"
+      >
         Select a remittance to view its workflow.
       </div>
+
     </div>
+
   </section>
 
+  <!-- APPROVALS AND AUDIT -->
+
   <section class="lm-panel" id="lmPanelApprovals">
+
     <div class="lm-section-heading">
       <div>
-        <h2>Approvals & audit trail</h2>
-        <p>Maker-checker controls and traceable financial decisions.</p>
+        <h2>Approvals &amp; audit trail</h2>
+
+        <p>
+          Shared Finance approval records and traceable financial decisions.
+        </p>
       </div>
     </div>
+
     <div class="lm-info-note">
-      Demo role: Finance Maker. A separate Finance Checker must approve the remittance. The same user cannot approve their own submission.
+      Remittance approvals and financial processing are managed in Finance.
+      This section displays the corresponding approval status and
+      recorded transaction history.
     </div>
+
     <div class="lm-card lm-table-wrap">
+
       <table>
         <thead>
-          <tr><th>Reference</th><th>Landlord</th><th>Amount</th><th>Submitted by</th><th>Status</th><th>Action</th></tr>
+          <tr>
+            <th>Reference</th>
+            <th>Landlord</th>
+            <th>Amount</th>
+            <th>Submitted by</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
         </thead>
+
         <tbody id="lmApprovalTable"></tbody>
       </table>
+
     </div>
+
     <div class="lm-card">
+
       <div class="lm-card-heading">
         <div>
           <h3>Activity history</h3>
-          <p>Recorded actions in the demo module.</p>
+
+          <p>
+            Recorded actions from Landlords and Finance.
+          </p>
         </div>
       </div>
-      <div id="lmAuditLog" class="lm-audit-list"></div>
+
+      <div
+        id="lmAuditLog"
+        class="lm-audit-list"
+      ></div>
+
     </div>
+
   </section>
 
-  <!-- Landlord modal -->
+  <!-- LANDLORD MODAL -->
+
   <div class="lm-modal" id="lmLandlordModal" hidden>
+
     <div class="lm-modal-box">
+
       <div class="lm-modal-heading">
-        <h2 id="lmLandlordModalTitle">Add landlord</h2>
-        <button class="lm-close" data-close="lmLandlordModal">×</button>
+
+        <h2 id="lmLandlordModalTitle">
+          Add landlord
+        </h2>
+
+        <button
+          class="lm-close"
+          data-close="lmLandlordModal"
+        >
+          ×
+        </button>
+
       </div>
+
       <form id="lmLandlordForm">
+
         <input type="hidden" name="id">
-        <label>Full name<input name="name" required></label>
-        <label>Email<input name="email" type="email" required></label>
-        <label>Phone<input name="phone" required></label>
-        <label>Bank account name<input name="bankName" required></label>
-        <label>Bank details / masked account<input name="bankAccount" placeholder="XXXXXX1234" required></label>
-        <label>Management fee type
-          <select name="feeType"><option value="percentage">Percentage</option><option value="fixed">Fixed monthly fee</option></select>
+
+        <label>
+          Full name
+          <input name="name" required>
         </label>
-        <label>Fee value<input name="feeValue" type="number" min="0" step="0.01" required></label>
-        <label>Assigned properties
-          <select name="properties" id="lmLandlordProperties" multiple size="4"></select>
+
+        <label>
+          Email
+          <input name="email" type="email" required>
         </label>
-        <label>Status<select name="status"><option>Active</option><option>Inactive</option></select></label>
+
+        <label>
+          Phone
+          <input name="phone" required>
+        </label>
+
+        <label>
+          Bank account name
+          <input name="bankName" required>
+        </label>
+
+        <label>
+          Bank details / masked account
+
+          <input
+            name="bankAccount"
+            placeholder="XXXXXX1234"
+            required
+          >
+        </label>
+
+        <label>
+          Management fee type
+
+          <select name="feeType">
+
+            <option value="percentage">
+              Percentage
+            </option>
+
+            <option value="fixed">
+              Fixed monthly fee
+            </option>
+
+          </select>
+
+        </label>
+
+        <label>
+          Fee value
+
+          <input
+            name="feeValue"
+            type="number"
+            min="0"
+            step="0.01"
+            required
+          >
+        </label>
+
+        <label>
+          Assigned properties
+
+          <select
+            name="properties"
+            id="lmLandlordProperties"
+            multiple
+            size="4"
+          ></select>
+
+        </label>
+
+        <label>
+          Status
+
+          <select name="status">
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+
+        </label>
+
         <div class="lm-modal-actions">
-          <button type="button" class="lm-btn lm-btn-secondary" data-close="lmLandlordModal">Cancel</button>
-          <button type="submit" class="lm-btn lm-btn-primary">Save landlord</button>
+
+          <button
+            type="button"
+            class="lm-btn lm-btn-secondary"
+            data-close="lmLandlordModal"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="lm-btn lm-btn-primary"
+          >
+            Save landlord
+          </button>
+
         </div>
+
       </form>
+
     </div>
+
   </div>
 
-  <!-- Remittance modal -->
-  <div class="lm-modal" id="lmRemittanceModal" hidden>
-    <div class="lm-modal-box">
-      <div class="lm-modal-heading">
-        <h2>Prepare remittance</h2>
-        <button class="lm-close" data-close="lmRemittanceModal">×</button>
-      </div>
-      <form id="lmRemittanceForm">
-        <label>Landlord<select name="landlord" id="lmRemitLandlord" required></select></label>
-        <label>Statement period<input name="period" type="month" required></label>
-        <label>Rental / booking revenue<input name="revenue" type="number" min="0" required></label>
-        <label>Actual funds received<input name="received" type="number" min="0" required></label>
-        <label>Approved maintenance expenses<input name="maintenance" type="number" min="0" value="0"></label>
-        <label>Contractual deductions<input name="deductions" type="number" min="0" value="0"></label>
-        <label>Applicable taxes<input name="tax" type="number" min="0" value="0"></label>
-        <label>Opening balance<input name="opening" type="number" value="0"></label>
-        <label>Payment schedule date<input name="paymentDate" type="date" required></label>
-        <div class="lm-calculation" id="lmCalculation">Enter amounts to calculate landlord payable.</div>
-        <div class="lm-modal-actions">
-          <button type="button" class="lm-btn lm-btn-secondary" data-close="lmRemittanceModal">Cancel</button>
-          <button type="submit" class="lm-btn lm-btn-primary">Submit for approval</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <!-- REMITTANCE DETAILS MODAL -->
 
-  <!-- Generic details/action modal -->
   <div class="lm-modal" id="lmActionModal" hidden>
+
     <div class="lm-modal-box">
+
       <div class="lm-modal-heading">
-        <h2 id="lmActionTitle">Remittance action</h2>
-        <button class="lm-close" data-close="lmActionModal">×</button>
+
+        <h2 id="lmActionTitle">
+          Remittance details
+        </h2>
+
+        <button
+          class="lm-close"
+          data-close="lmActionModal"
+        >
+          ×
+        </button>
+
       </div>
+
       <div id="lmActionContent"></div>
+
     </div>
+
   </div>
 
-  <div class="lm-toast" id="lmToast" role="status"></div>
+  <div
+    class="lm-toast"
+    id="lmToast"
+    role="status"
+  ></div>
+
 </section>
