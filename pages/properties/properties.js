@@ -320,6 +320,13 @@ export function init(container, ctx) {
     db = seed();
   }
 
+  // Make existing property and unit records available to Finance.
+try {
+  if (!localStorage.getItem(KEY)) {
+    localStorage.setItem(KEY, JSON.stringify(db));
+  }
+} catch {}
+
   let tab = 'property',
     detail = null,
     section = 'Overview',

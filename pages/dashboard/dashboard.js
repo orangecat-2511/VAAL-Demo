@@ -54,7 +54,44 @@ export function init(container, ctx) {
   if (legendValues[1]) legendValues[1].textContent = availableUnits;
   if (legendValues[2]) legendValues[2].textContent = totalUnits;
 
-  // Currency formatting.
+  function syncExpenseKPIs() {
+  let finance;
+
+  try {
+    finance = JSON.parse(
+      localStorage.getItem('vaal.finance.demo.v2')
+    );
+  } catch {
+    return;
+  }
+
+  if (!finance || !Array.isArray(finance.expenses)) {
+    return;
+  }
+
+  const operatingExpenses = finance.expenses
+    .filter(expense =>
+      expense.fund === 'VAAL operating' &&
+      ['Paid', 'Reconciled'].includes(expense.status)
+    )
+    .reduce(
+      (total, expense) =>
+        total + Number(expense.amount || 0),
+      0
+    );
+
+  container.querySelectorAll('.kpi-label').forEach(label => {
+    if (label.textContent.trim() === 'Operating Expenses') {
+      const card = label.closest('.card');
+      const value = card?.querySelector('.money[data-kes]');
+
+      if (value) {
+        value.dataset.kes = operatingExpenses;
+      }
+    }
+  });
+}
+
   function changeCurrency() {
     const selectedCurrency = currency?.value || 'KES';
 
@@ -74,7 +111,8 @@ export function init(container, ctx) {
   exportButton?.addEventListener('click', exportReport);
 
   // Initial currency display.
-  changeCurrency();
+syncExpenseKPIs();
+changeCurrency();
 
   // Cleanup when navigating away from dashboard.
   return () => {

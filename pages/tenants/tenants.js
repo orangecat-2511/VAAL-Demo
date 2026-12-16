@@ -125,7 +125,195 @@ export function init(container, ctx) {
   // The seed array is module-level, so tenants created in this
   // session survive navigating to another page and back.
   // A browser refresh restores the original demonstration data.
-  const tenants = seedTenants;
+  const TENANT_KEY = 'vaal.tenants.v2';
+
+let tenants = seedTenants;
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem(TENANT_KEY)
+  );
+
+  if (Array.isArray(saved)) {
+    tenants = saved;
+  }
+
+  localStorage.setItem(
+    TENANT_KEY,
+    JSON.stringify(tenants)
+  );
+
+} catch {}
+
+  /* =========================================
+     FINANCE SYNCHRONIZATION
+  ========================================= */
+
+  const FINANCE_KEY = "vaal.finance.demo.v2";
+
+  const normalize = value =>
+    String(value ?? "").trim().toLowerCase();
+
+  const getToday = () => {
+    const d = new Date();
+
+    return [
+      d.getFullYear(),
+      String(d.getMonth() + 1).padStart(2, "0"),
+      String(d.getDate()).padStart(2, "0")
+    ].join("-");
+  };
+
+  const getFinanceInvoices = () => {
+
+    try {
+
+      const finance = JSON.parse(
+        localStorage.getItem(FINANCE_KEY)
+      );
+
+      return Array.isArray(finance?.invoices)
+        ? finance.invoices
+        : null;
+
+    } catch {
+
+      return null;
+
+    }
+  };
+
+  const getTenantInvoices = (tenant, invoices) => {
+
+    return invoices.filter(invoice => {
+
+      if (
+        ["cancelled", "void", "rejected"].includes(
+          normalize(invoice.status)
+        )
+      ) {
+        return false;
+      }
+
+      // Use the tenant ID whenever available.
+      if (invoice.tenantId) {
+
+        return normalize(invoice.tenantId) ===
+          normalize(tenant.id);
+
+      }
+
+      // Match older demonstration invoices.
+      const sameProperty = invoice.propertyId
+        ? invoice.propertyId === tenant.propertyId
+        : normalize(invoice.property) ===
+          normalize(tenant.property);
+
+      return sameProperty &&
+
+        normalize(invoice.unit) ===
+          normalize(tenant.unit) &&
+
+        normalize(invoice.party) ===
+          normalize(tenant.name);
+
+    });
+  };
+
+  const invoiceReceived = invoice => {
+
+    return (invoice.payments || []).reduce(
+      (total, payment) =>
+        total + Number(payment.amount || 0),
+      0
+    );
+  };
+
+  const invoiceBalance = invoice => {
+
+    return Math.max(
+      0,
+      Math.round(
+        (
+          Number(invoice.amount || 0) -
+          invoiceReceived(invoice)
+        ) * 100
+      ) / 100
+    );
+  };
+
+  const syncTenantFinance = () => {
+
+    const invoices = getFinanceInvoices();
+
+    tenants = tenants.map(tenant => {
+
+      // Preserve the sample balance if Finance
+      // has not yet been initialized.
+      if (invoices === null) {
+
+        return {
+          ...tenant,
+          overdueBalance: 0,
+          financeInvoices: []
+        };
+
+      }
+
+      const records = getTenantInvoices(
+        tenant,
+        invoices
+      );
+
+      const totalBilled = records.reduce(
+        (sum, invoice) =>
+          sum + Number(invoice.amount || 0),
+        0
+      );
+
+      const totalReceived = records.reduce(
+        (sum, invoice) =>
+          sum + invoiceReceived(invoice),
+        0
+      );
+
+      const balance = records.reduce(
+        (sum, invoice) =>
+          sum + invoiceBalance(invoice),
+        0
+      );
+
+      const overdueBalance = records
+        .filter(invoice =>
+          invoice.due &&
+          invoice.due < getToday()
+        )
+        .reduce(
+          (sum, invoice) =>
+            sum + invoiceBalance(invoice),
+          0
+        );
+
+      return {
+
+        ...tenant,
+
+        balance,
+
+        totalBilled,
+
+        totalReceived,
+
+        overdueBalance,
+
+        financeInvoices: records
+
+      };
+
+    });
+  };
+
+  syncTenantFinance();
 
   const search = $("#tenant-search");
   const propertyFilter = $("#tenant-property-filter");
@@ -144,7 +332,8 @@ export function init(container, ctx) {
      TENANT STATISTICS
   ========================================= */
 
-  const isArrears = tenant => tenant.balance > 0;
+  const isArrears = tenant =>
+  Number(tenant.overdueBalance || 0) > 0;
 
   
 const renderStats = () => {
@@ -175,7 +364,13 @@ const renderStats = () => {
   $("#tab-arrears").textContent = countArrears;
 
   $("#tenant-arrears-total").textContent =
-    money(tenants.reduce((sum, t) => sum + t.balance, 0));
+  money(
+    tenants.reduce(
+      (sum, t) =>
+        sum + Number(t.overdueBalance || 0),
+      0
+    )
+  );
 };
 
 
@@ -489,11 +684,30 @@ const renderStats = () => {
           </div>
 
           <div class="tenant-detail-item">
-            <span>Account balance</span>
-            <strong class="${t.balance > 0 ? "is-negative" : ""}">
-              ${money(t.balance)}
-            </strong>
-          </div>
+  <span>Outstanding balance</span>
+
+  <strong class="${t.balance > 0 ? "is-negative" : ""}">
+    ${money(t.balance)}
+  </strong>
+</div>
+
+<div class="tenant-detail-item">
+  <span>Total invoiced</span>
+  <strong>${money(t.totalBilled)}</strong>
+</div>
+
+<div class="tenant-detail-item">
+  <span>Total payments received</span>
+  <strong>${money(t.totalReceived)}</strong>
+</div>
+
+<div class="tenant-detail-item">
+  <span>Overdue amount</span>
+
+  <strong class="${t.overdueBalance > 0 ? "is-negative" : ""}">
+    ${money(t.overdueBalance)}
+  </strong>
+</div>
 
         </div>
 
@@ -501,6 +715,79 @@ const renderStats = () => {
 
 
       <section class="tenant-profile-section">
+      <section class="tenant-profile-section">
+
+  <h4>Invoices and payments</h4>
+
+  ${
+    (t.financeInvoices || []).length
+
+      ? t.financeInvoices.map(invoice => {
+
+          const received = invoiceReceived(invoice);
+
+          const outstanding = invoiceBalance(invoice);
+
+          const paymentStatus =
+            outstanding === 0
+              ? "Paid"
+              : invoice.due && invoice.due < getToday()
+                ? "Overdue"
+                : received > 0
+                  ? "Partial"
+                  : "Pending";
+
+          return `
+
+            <div class="tenant-doc-row">
+
+              <span>
+
+                <strong>
+                  ${esc(invoice.category)}
+                </strong>
+
+                <small>
+                  ${esc(invoice.id)}
+                  ${invoice.period
+                    ? " · " + esc(invoice.period)
+                    : ""}
+                </small>
+
+                <small>
+                  Due: ${date(invoice.due)}
+                </small>
+
+                <small>
+                  Billed: ${money(invoice.amount)}
+                </small>
+
+                <small>
+                  Received: ${money(received)}
+                </small>
+
+                <small>
+                  Outstanding: ${money(outstanding)}
+                </small>
+
+              </span>
+
+              <span class="tenant-doc-state">
+                ${esc(paymentStatus)}
+              </span>
+
+            </div>
+
+          `;
+
+        }).join("")
+
+      : `<div class="tenant-doc-row">
+          No linked financial records available.
+        </div>`
+  }
+
+</section>
 
         <h4>Documents and KYC</h4>
 
@@ -545,9 +832,8 @@ const renderStats = () => {
         <strong>Demonstration record</strong>
 
         <span>
-          Tenant information, documents, balances and activity
-          are sample data. No live KYC provider, document
-          repository or payment ledger is connected.
+          Tenant information and documents are demonstration data. Financial balances are synchronized with the Finance module.
+          No live KYC provider, document repository or external payment gateway is connected
         </span>
 
       </div>
@@ -735,9 +1021,34 @@ const renderStats = () => {
 
     const id = `TNT-${String(nextNumber).padStart(4, "0")}`;
 
-    const tenant = {
+    let portfolio;
 
-      id,
+try {
+  portfolio = JSON.parse(
+    localStorage.getItem('vaal.properties.v2')
+  );
+} catch {}
+
+const propertyName = String(data.get('property'));
+
+const propertyRecord = (portfolio?.properties || [])
+  .find(p =>
+    p.name === propertyName ||
+    p.id === propertyName
+  );
+
+const propertyId =
+  propertyRecord?.id ||
+  seedTenants.find(
+    t => t.property === propertyName
+  )?.propertyId ||
+  '';
+
+const tenant = {
+
+  id,
+
+  propertyId,
 
       name: String(data.get("name")).trim(),
 
@@ -777,6 +1088,23 @@ const renderStats = () => {
 
 
     tenants.unshift(tenant);
+
+try {
+
+  localStorage.setItem(
+    TENANT_KEY,
+    JSON.stringify(tenants)
+  );
+
+} catch {
+
+  tenants.shift();
+
+  showToast('Unable to save tenant records.');
+
+  return;
+
+}
 
     renderStats();
 
