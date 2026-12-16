@@ -1,402 +1,379 @@
+
 <div class="dashboard-content">
 
-      <div class="page-heading">
-
-        <div>
-          <div class="eyebrow">OVERVIEW / EXECUTIVE</div>
-          <h1>Executive Dashboard</h1>
-          <p class="subtitle">
-            A clear view of your property portfolio and business performance.
-          </p>
-        </div>
-
-        <div class="heading-actions">
-
-          <select id="currency">
-            <option value="INR">INR (₹)</option>
-            <option value="USD">USD ($)</option>
-            <option value="EUR">EUR (€)</option>
-            <option value="GBP">GBP (£)</option>
-            <option value="KES" selected>KES</option>
-            <option value="AED">AED</option>
-          </select>
-
-          <button class="primary-btn" id="dashboardExport">
-            ↓ Export report
-          </button>
-
-        </div>
-      </div>
-
-      <div class="demo-note">
-        ⓘ DEMO ENVIRONMENT — All figures are illustrative sample data, not live financial records. Currency conversions use indicative demo rates.
-      </div>
-
-      <!-- PORTFOLIO KPIs -->
-
-      <section class="kpi-grid">
-
-        <div class="card">
-          <div class="kpi-top">
-            <span class="kpi-label">Properties Managed</span>
-            <span class="kpi-icon">⌂</span>
-          </div>
-          <div class="kpi-value">128</div>
-          <div class="kpi-foot"><span class="positive">+8.2%</span> from last quarter</div>
-        </div>
-
-        <div class="card">
-          <div class="kpi-top">
-            <span class="kpi-label">Total Units</span>
-            <span class="kpi-icon">▦</span>
-          </div>
-          <div class="kpi-value">486</div>
-          <div class="kpi-foot">Across all managed properties</div>
-        </div>
-
-        <div class="card">
-          <div class="kpi-top">
-            <span class="kpi-label">Occupancy Rate</span>
-            <span class="kpi-icon">◉</span>
-          </div>
-          <div class="kpi-value">86%</div>
-          <div class="kpi-foot"><span class="positive">+3.4%</span> from last month</div>
-        </div>
-
-        <div class="card">
-          <div class="kpi-top">
-            <span class="kpi-label">Available Units</span>
-            <span class="kpi-icon">⌂</span>
-          </div>
-          <div class="kpi-value">68</div>
-          <div class="kpi-foot">14 units pending booking</div>
-        </div>
-
-      </section>
-
-      <!-- FINANCIAL KPIs -->
-
-      <section class="kpi-grid">
-
-        <div class="card">
-          <div class="kpi-top">
-            <span class="kpi-label">Total Collections</span>
-            <span class="kpi-icon">↗</span>
-          </div>
-          <div class="kpi-value money" data-inr="8450000">₹84,50,000</div>
-          <div class="kpi-foot"><span class="positive">+12.5%</span> vs previous month</div>
-        </div>
-
-        <div class="card">
-          <div class="kpi-top">
-            <span class="kpi-label">Outstanding Receivables</span>
-            <span class="kpi-icon">◷</span>
-          </div>
-          <div class="kpi-value money" data-inr="1250000">₹12,50,000</div>
-          <div class="kpi-foot"><span class="negative">Needs attention</span> · 23 overdue invoices</div>
-        </div>
-
-        <div class="card">
-          <div class="kpi-top">
-            <span class="kpi-label">Operating Expenses</span>
-            <span class="kpi-icon">↘</span>
-          </div>
-          <div class="kpi-value money" data-inr="2180000">₹21,80,000</div>
-          <div class="kpi-foot">This month</div>
-        </div>
-
-        <div class="card">
-          <div class="kpi-top">
-            <span class="kpi-label">Net Operating Income</span>
-            <span class="kpi-icon">◈</span>
-          </div>
-          <div class="kpi-value money" data-inr="6270000">₹62,70,000</div>
-          <div class="kpi-foot"><span class="positive">+9.8%</span> vs previous month</div>
-        </div>
-
-      </section>
-
-      <!-- REVENUE AND OCCUPANCY -->
-
-      <section class="section-grid">
-
-        <div class="card">
-
-          <div class="card-heading">
-            <h3>Revenue & Collections</h3>
-            <span>Last 6 months · Demo</span>
-          </div>
-
-          <div class="chart">
-
-            <div class="bar-group">
-              <div class="bar-stack">
-                <div class="bar secondary" style="height:42%"></div>
-                <div class="bar" style="height:38%"></div>
-              </div>
-              <span class="bar-month">Jul</span>
-            </div>
-
-            <div class="bar-group">
-              <div class="bar-stack">
-                <div class="bar secondary" style="height:48%"></div>
-                <div class="bar" style="height:43%"></div>
-              </div>
-              <span class="bar-month">Aug</span>
-            </div>
-
-            <div class="bar-group">
-              <div class="bar-stack">
-                <div class="bar secondary" style="height:55%"></div>
-                <div class="bar" style="height:46%"></div>
-              </div>
-              <span class="bar-month">Sep</span>
-            </div>
-
-            <div class="bar-group">
-              <div class="bar-stack">
-                <div class="bar secondary" style="height:52%"></div>
-                <div class="bar" style="height:55%"></div>
-              </div>
-              <span class="bar-month">Oct</span>
-            </div>
-
-            <div class="bar-group">
-              <div class="bar-stack">
-                <div class="bar secondary" style="height:65%"></div>
-                <div class="bar" style="height:58%"></div>
-              </div>
-              <span class="bar-month">Nov</span>
-            </div>
-
-            <div class="bar-group">
-              <div class="bar-stack">
-                <div class="bar secondary" style="height:75%"></div>
-                <div class="bar" style="height:68%"></div>
-              </div>
-              <span class="bar-month">Dec</span>
-            </div>
-
-          </div>
-
-          <div style="display:flex;gap:18px;margin-top:15px">
-            <span class="legend-item">
-              <span class="legend-dot"></span>Revenue
-            </span>
-            <span class="legend-item">
-              <span class="legend-dot" style="background:#F5D000"></span>Collections
-            </span>
-          </div>
-
-        </div>
-
-        <div class="card">
-
-          <div class="card-heading">
-            <h3>Portfolio Occupancy</h3>
-            <span>Current snapshot</span>
-          </div>
-
-          <div class="occupancy-content">
-
-            <div class="donut">
-              <div class="donut-inner">
-                <div>
-                  <strong>86%</strong>
-                  <span>Occupied</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="legend">
-
-              <div class="legend-item">
-                <span class="legend-dot"></span>
-                Occupied <strong>418</strong>
-              </div>
-
-              <div class="legend-item">
-                <span class="legend-dot gray"></span>
-                Vacant <strong>68</strong>
-              </div>
-
-              <div class="legend-item">
-                Total units <strong>486</strong>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- APPROVALS AND ACTIVITY -->
-
-      <section class="section-grid">
-
-        <div class="card table-card">
-
-          <div class="card-heading">
-            <h3>Pending Approvals</h3>
-            <span>Requires attention</span>
-          </div>
-
-          <div class="table-wrap">
-
-            <table>
-              <thead>
-                <tr>
-                  <th>Request</th>
-                  <th>Submitted by</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-
-              <tbody>
-
-                <tr>
-                  <td>Landlord remittance</td>
-                  <td>Finance Team</td>
-                  <td class="money" data-inr="250000">₹2,50,000</td>
-                  <td><span class="status pending">Pending</span></td>
-                </tr>
-
-                <tr>
-                  <td>Maintenance approval</td>
-                  <td>Property Team</td>
-                  <td class="money" data-inr="45000">₹45,000</td>
-                  <td><span class="status pending">Pending</span></td>
-                </tr>
-
-                <tr>
-                  <td>Vendor payment</td>
-                  <td>Operations</td>
-                  <td class="money" data-inr="78000">₹78,000</td>
-                  <td><span class="status completed">Approved</span></td>
-                </tr>
-
-              </tbody>
-            </table>
-
-          </div>
-
-        </div>
-
-        <div class="card">
-
-          <div class="card-heading">
-            <h3>Operational Activity</h3>
-            <span>Recent updates</span>
-          </div>
-
-          <div class="activity-list">
-
-            <div class="activity">
-              <div class="activity-icon">✓</div>
-              <div>
-                <div class="activity-text">
-                  <strong>New tenancy approved</strong><br>
-                  Unit A-204 · Green Valley Residences
-                </div>
-                <div class="activity-time">10 minutes ago</div>
-              </div>
-            </div>
-
-            <div class="activity">
-              <div class="activity-icon">₹</div>
-              <div>
-                <div class="activity-text">
-                  <strong>Rent payment received</strong><br>
-                  Unit B-102 · Payment recorded
-                </div>
-                <div class="activity-time">35 minutes ago</div>
-              </div>
-            </div>
-
-            <div class="activity">
-              <div class="activity-icon">⚠</div>
-              <div>
-                <div class="activity-text">
-                  <strong>Maintenance issue reported</strong><br>
-                  Unit C-301 · Plumbing issue
-                </div>
-                <div class="activity-time">1 hour ago</div>
-              </div>
-            </div>
-
-            <div class="activity">
-              <div class="activity-icon">▣</div>
-              <div>
-                <div class="activity-text">
-                  <strong>Booking received</strong><br>
-                  Seaside Apartments · New reservation
-                </div>
-                <div class="activity-time">2 hours ago</div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- DEPARTMENT PERFORMANCE -->
-
-      <section class="card">
-
-        <div class="card-heading">
-          <h3>Departmental Performance</h3>
-          <span>Monthly overview · Demo</span>
-        </div>
-
-        <div class="table-wrap">
-
-          <table>
-            <thead>
-              <tr>
-                <th>Department</th>
-                <th>Revenue</th>
-                <th>Expenses</th>
-                <th>Net contribution</th>
-                <th>Performance</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              <tr>
-                <td>Residential Lettings</td>
-                <td class="money" data-inr="4200000">₹42,00,000</td>
-                <td class="money" data-inr="1100000">₹11,00,000</td>
-                <td class="money" data-inr="3100000">₹31,00,000</td>
-                <td><span class="status completed">On target</span></td>
-              </tr>
-
-              <tr>
-                <td>Hospitality</td>
-                <td class="money" data-inr="2850000">₹28,50,000</td>
-                <td class="money" data-inr="850000">₹8,50,000</td>
-                <td class="money" data-inr="2000000">₹20,00,000</td>
-                <td><span class="status completed">On target</span></td>
-              </tr>
-
-              <tr>
-                <td>Property Operations</td>
-                <td class="money" data-inr="1400000">₹14,00,000</td>
-                <td class="money" data-inr="230000">₹2,30,000</td>
-                <td class="money" data-inr="1170000">₹11,70,000</td>
-                <td><span class="status urgent">Review</span></td>
-              </tr>
-
-            </tbody>
-          </table>
-
-        </div>
-
-      </section>
-
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">OVERVIEW / EXECUTIVE</div>
+      <h1>Executive Dashboard</h1>
+      <p class="subtitle">
+        A clear view of your property portfolio and business performance.
+      </p>
     </div>
+
+    <div class="heading-actions">
+      <select id="currency" aria-label="Display currency">
+        <option value="KES" selected>KES (KSh)</option>
+        <option value="INR">INR (₹)</option>
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="AED">AED</option>
+      </select>
+
+      <button class="primary-btn" id="dashboardExport">
+        ↓ Export report
+      </button>
+    </div>
+  </div>
+
+  <div class="demo-note">
+    ⓘ DEMO ENVIRONMENT — All figures are illustrative sample data, not live financial records. Currency conversions use indicative demo rates.
+  </div>
+
+  <!-- PORTFOLIO KPIs -->
+  <section class="kpi-grid">
+
+    <div class="card">
+      <div class="kpi-top">
+        <span class="kpi-label">Properties Managed</span>
+        <span class="kpi-icon">⌂</span>
+      </div>
+      <div class="kpi-value">4</div>
+      <div class="kpi-foot">Across the demo portfolio</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-top">
+        <span class="kpi-label">Total Units</span>
+        <span class="kpi-icon">▦</span>
+      </div>
+      <div class="kpi-value">16</div>
+      <div class="kpi-foot">Across all managed properties</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-top">
+        <span class="kpi-label">Occupied Units</span>
+        <span class="kpi-icon">◉</span>
+      </div>
+      <div class="kpi-value">8</div>
+      <div class="kpi-foot">Based on seeded tenant records</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-top">
+        <span class="kpi-label">Available Units</span>
+        <span class="kpi-icon">⌂</span>
+      </div>
+      <div class="kpi-value">8</div>
+      <div class="kpi-foot">Currently available in the demo</div>
+    </div>
+
+  </section>
+
+  <!-- FINANCIAL KPIs -->
+  <section class="kpi-grid">
+
+    <div class="card">
+      <div class="kpi-top">
+        <span class="kpi-label">Total Collections</span>
+        <span class="kpi-icon">↗</span>
+      </div>
+      <div class="kpi-value money" data-kes="650000">KSh 650,000</div>
+      <div class="kpi-foot">Illustrative collected funds</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-top">
+        <span class="kpi-label">Outstanding Receivables</span>
+        <span class="kpi-icon">◷</span>
+      </div>
+      <div class="kpi-value money" data-kes="238000">KSh 238,000</div>
+      <div class="kpi-foot"><span class="negative">Needs attention</span> · Demo balances</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-top">
+        <span class="kpi-label">Operating Expenses</span>
+        <span class="kpi-icon">↘</span>
+      </div>
+      <div class="kpi-value money" data-kes="78500">KSh 78,500</div>
+      <div class="kpi-foot">Illustrative operating expenses</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-top">
+        <span class="kpi-label">VAAL Earned Revenue</span>
+        <span class="kpi-icon">◈</span>
+      </div>
+      <div class="kpi-value money" data-kes="292500">KSh 292,500</div>
+      <div class="kpi-foot">Illustrative management and service fees</div>
+    </div>
+
+  </section>
+
+  <!-- REVENUE AND OCCUPANCY -->
+  <section class="section-grid">
+
+    <div class="card">
+      <div class="card-heading">
+        <h3>Revenue & Collections</h3>
+        <span>Last 6 months · Demo</span>
+      </div>
+
+      <div class="chart">
+        <div class="bar-group">
+          <div class="bar-stack">
+            <div class="bar secondary" style="height:42%"></div>
+            <div class="bar" style="height:38%"></div>
+          </div>
+          <span class="bar-month">Jul</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-stack">
+            <div class="bar secondary" style="height:48%"></div>
+            <div class="bar" style="height:43%"></div>
+          </div>
+          <span class="bar-month">Aug</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-stack">
+            <div class="bar secondary" style="height:55%"></div>
+            <div class="bar" style="height:46%"></div>
+          </div>
+          <span class="bar-month">Sep</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-stack">
+            <div class="bar secondary" style="height:52%"></div>
+            <div class="bar" style="height:55%"></div>
+          </div>
+          <span class="bar-month">Oct</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-stack">
+            <div class="bar secondary" style="height:65%"></div>
+            <div class="bar" style="height:58%"></div>
+          </div>
+          <span class="bar-month">Nov</span>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-stack">
+            <div class="bar secondary" style="height:75%"></div>
+            <div class="bar" style="height:68%"></div>
+          </div>
+          <span class="bar-month">Dec</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:18px;margin-top:15px">
+        <span class="legend-item">
+          <span class="legend-dot"></span>Revenue
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot" style="background:#F5D000"></span>Collections
+        </span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-heading">
+        <h3>Portfolio Occupancy</h3>
+        <span>Current snapshot</span>
+      </div>
+
+      <div class="occupancy-content">
+        <div class="donut">
+          <div class="donut-inner">
+            <div>
+              <strong>50%</strong>
+              <span>Occupied</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-dot"></span>
+            Occupied <strong>8</strong>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot gray"></span>
+            Vacant <strong>8</strong>
+          </div>
+
+          <div class="legend-item">
+            Total units <strong>16</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- APPROVALS AND ACTIVITY -->
+  <section class="section-grid">
+
+    <div class="card table-card">
+      <div class="card-heading">
+        <h3>Pending Approvals</h3>
+        <span>Demo workflow</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Request</th>
+              <th>Submitted by</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Landlord remittance</td>
+              <td>Finance Team</td>
+              <td class="money" data-kes="85000">KSh 85,000</td>
+              <td><span class="status pending">Pending</span></td>
+            </tr>
+
+            <tr>
+              <td>Maintenance approval</td>
+              <td>Property Team</td>
+              <td class="money" data-kes="18500">KSh 18,500</td>
+              <td><span class="status pending">Pending</span></td>
+            </tr>
+
+            <tr>
+              <td>Vendor payment</td>
+              <td>Operations</td>
+              <td class="money" data-kes="12000">KSh 12,000</td>
+              <td><span class="status completed">Approved</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-heading">
+        <h3>Operational Activity</h3>
+        <span>Recent updates · Demo</span>
+      </div>
+
+      <div class="activity-list">
+
+        <div class="activity">
+          <div class="activity-icon">✓</div>
+          <div>
+            <div class="activity-text">
+              <strong>New tenancy approved</strong><br>
+              Unit A-204 · Green Valley Residences
+            </div>
+            <div class="activity-time">Recent activity</div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-icon">₹</div>
+          <div>
+            <div class="activity-text">
+              <strong>Rent payment recorded</strong><br>
+              Unit B-108 · Seaside Apartments
+            </div>
+            <div class="activity-time">Recent activity</div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-icon">⚠</div>
+          <div>
+            <div class="activity-text">
+              <strong>Maintenance issue reported</strong><br>
+              Unit C-301 · Urban Nest Suites
+            </div>
+            <div class="activity-time">Recent activity</div>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-icon">▣</div>
+          <div>
+            <div class="activity-text">
+              <strong>Booking received</strong><br>
+              Seaside Apartments · New reservation
+            </div>
+            <div class="activity-time">Recent activity</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROPERTY PORTFOLIO -->
+  <section class="card">
+    <div class="card-heading">
+      <h3>Managed Properties</h3>
+      <span>4 properties · Demo portfolio</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Location</th>
+            <th>Units</th>
+            <th>Landlord</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Green Valley Residences</td>
+            <td>Westlands, Nairobi</td>
+            <td>4</td>
+            <td>Nomsa Khumalo</td>
+            <td><span class="status completed">Active</span></td>
+          </tr>
+
+          <tr>
+            <td>Seaside Apartments</td>
+            <td>Nyali, Mombasa</td>
+            <td>4</td>
+            <td>Kofi Mensah</td>
+            <td><span class="status completed">Active</span></td>
+          </tr>
+
+          <tr>
+            <td>Urban Nest Suites</td>
+            <td>Kilimani, Nairobi</td>
+            <td>4</td>
+            <td>Lerato Mbeki</td>
+            <td><span class="status completed">Active</span></td>
+          </tr>
+
+          <tr>
+            <td>Palm Grove Villas</td>
+            <td>Karen, Nairobi</td>
+            <td>4</td>
+            <td>Sade Okafor</td>
+            <td><span class="status completed">Active</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>

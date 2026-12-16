@@ -2,64 +2,59 @@
 // VAAL Landlords & Remittance Management
 // Demo module: localStorage only. No live bank/payment integration.
 
+import {
+  DEMO_PROPERTIES,
+  DEMO_UNITS,
+  DEMO_LANDLORDS,
+  formatMoney
+} from '../../js/demo-data.js';
+
 export function init(container, ctx) {
   const $ = selector => container.querySelector(selector);
-  const today = new Date();
-  const monthNow = today.toISOString().slice(0, 7);
-  const dateNow = today.toISOString().slice(0, 10);
+const today = new Date();
 
-  const STORAGE_KEY = 'vaal.demo.landlords.v1';
+const monthNow = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, '0')
+].join('-');
+
+const dateNow = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, '0'),
+  String(today.getDate()).padStart(2, '0')
+].join('-');
+
+// Version 2 starts with the corrected shared VAAL demo records.
+// Existing v1 browser data is left untouched.
+const STORAGE_KEY = 'vaal.demo.landlords.v2';
   const moneyCodes = {
     INR: 'INR', USD: 'USD', EUR: 'EUR',
     GBP: 'GBP', AED: 'AED', KES: 'KES'
   };
 
-  const properties = [
-    { id: 'P001', name: 'Green Valley Residences', units: 12 },
-    { id: 'P002', name: 'Seaside Apartments', units: 8 },
-    { id: 'P003', name: 'Urban Nest Suites', units: 15 },
-    { id: 'P004', name: 'Palm Grove Villas', units: 6 }
-  ];
-
+const properties = DEMO_PROPERTIES.map(property => ({
+  id: property.id,
+  name: property.name,
+  units: DEMO_UNITS.filter(
+    unit => unit.propertyId === property.id
+  ).length
+}));
   const seed = {
-    landlords: [
-      {
-        id: 'LL-1001',
-        name: 'Amara Njeri',
-        email: 'amara@example.com',
-        phone: '+254 712 345 678',
-        bankName: 'Amara Njeri',
-        bankAccount: 'XXXXXX1234',
-        feeType: 'percentage',
-        feeValue: 10,
-        properties: ['P001', 'P002'],
-        status: 'Active'
-      },
-      {
-        id: 'LL-1002',
-        name: 'Daniel Mwangi',
-        email: 'daniel@example.com',
-        phone: '+254 723 456 789',
-        bankName: 'Daniel Mwangi',
-        bankAccount: 'XXXXXX5678',
-        feeType: 'percentage',
-        feeValue: 12,
-        properties: ['P003'],
-        status: 'Active'
-      },
-      {
-        id: 'LL-1003',
-        name: 'Grace Kamau',
-        email: 'grace@example.com',
-        phone: '+254 734 567 890',
-        bankName: 'Grace Kamau',
-        bankAccount: 'XXXXXX9012',
-        feeType: 'fixed',
-        feeValue: 5000,
-        properties: ['P004'],
-        status: 'Active'
-      }
-    ],
+    landlords: DEMO_LANDLORDS.map(item => ({
+  id: item.id,
+  name: item.name,
+  email: item.email,
+  phone: item.phone,
+
+  bankName: item.name,
+  bankAccount: 'XXXXXX' + item.id.slice(-4),
+
+  feeType: item.feeType,
+  feeValue: item.feeValue,
+
+  properties: [...item.propertyIds],
+  status: item.status
+})),
     remittances: [
       {
         id: 'REM-1001',
@@ -126,21 +121,14 @@ export function init(container, ctx) {
     })[c]
   );
 
-  let currency = 'INR';
-  let toastTimer;
-  let selectedRemittance = null;
+let currency = 'KES';
+let toastTimer;
+let selectedRemittance = null;
 
-  const money = value => {
-    try {
-      return new Intl.NumberFormat('en-IN', {
-        style: 'currency',
-        currency,
-        maximumFractionDigits: 0
-      }).format(Number(value || 0));
-    } catch {
-      return `${currency} ${Number(value || 0).toLocaleString()}`;
-    }
-  };
+const money = value => formatMoney(
+  Number(value || 0),
+  currency
+);
 
   const landlord = id =>
     db.landlords.find(item => item.id === id);
@@ -870,7 +858,8 @@ export function init(container, ctx) {
 
   // Currency
   $('#lmCurrency').addEventListener('change', event => {
-    currency = moneyCodes[event.target.value] || 'INR';
+    currency = moneyCodes[event.target.value] ||' KES';
+    $('#lmCurrency').value = currency;
     render();
   });
 
