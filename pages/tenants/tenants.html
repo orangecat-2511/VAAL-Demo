@@ -122,61 +122,69 @@
         <option value="Parkview Apartments">Parkview Apartments</option>
         <option value="Westlands Heights">Westlands Heights</option>
       </select>
-
-      <label class="tenant-filter-label" for="tenant-status-filter">
-        Tenancy status
-      </label>
-
-      <select id="tenant-status-filter" class="tenant-select">
-        <option value="all">All statuses</option>
-        <option value="Active">Active</option>
-        <option value="Expiring">Expiring</option>
-        <option value="Pending">Pending</option>
-        <option value="Ended">Ended</option>
-      </select>
-
     </div>
 
-    <!-- DIRECTORY TABS -->
-    <div class="tenant-tabs" role="group" aria-label="Filter tenant records">
+    
 
-      <button
-        type="button"
-        class="tenant-tab is-active"
-        data-tenant-tab="all"
-        aria-pressed="true"
-      >
-        All tenants <span id="tab-all">8</span>
-      </button>
+<!-- DIRECTORY TABS -->
+<div class="tenant-tabs" role="group" aria-label="Filter tenant records">
 
-      <button
-        type="button"
-        class="tenant-tab"
-        data-tenant-tab="Active"
-        aria-pressed="false"
-      >
-        Active
-      </button>
+  <button
+    type="button"
+    class="tenant-tab is-active"
+    data-tenant-tab="all"
+    aria-pressed="true"
+  >
+    All tenants <span id="tab-all">0</span>
+  </button>
 
-      <button
-        type="button"
-        class="tenant-tab"
-        data-tenant-tab="Expiring"
-        aria-pressed="false"
-      >
-        Expiring
-      </button>
+  <button
+    type="button"
+    class="tenant-tab"
+    data-tenant-tab="Active"
+    aria-pressed="false"
+  >
+    Active <span id="tab-active">0</span>
+  </button>
 
-      <button
-        type="button"
-        class="tenant-tab"
-        data-tenant-tab="arrears"
-        aria-pressed="false"
-      >
-        Payment overdue
-      </button>
+  <button
+    type="button"
+    class="tenant-tab"
+    data-tenant-tab="Expiring"
+    aria-pressed="false"
+  >
+    Expiring <span id="tab-expiring">0</span>
+  </button>
 
-    </div>
+  <button
+    type="button"
+    class="tenant-tab"
+    data-tenant-tab="Pending"
+    aria-pressed="false"
+  >
+    Pending <span id="tab-pending">0</span>
+  </button>
+
+  <button
+    type="button"
+    class="tenant-tab"
+    data-tenant-tab="Ended"
+    aria-pressed="false"
+  >
+    Ended <span id="tab-ended">0</span>
+  </button>
+
+  <button
+    type="button"
+    class="tenant-tab"
+    data-tenant-tab="arrears"
+    aria-pressed="false"
+  >
+    Payment overdue <span id="tab-arrears">0</span>
+  </button>
+
+</div>
+
 
     <!-- TENANT TABLE -->
     <div class="tenant-table-wrap">
