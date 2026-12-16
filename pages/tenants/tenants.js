@@ -277,7 +277,6 @@ export function init(container, ctx) {
 
   const search = $("#tenant-search");
   const propertyFilter = $("#tenant-property-filter");
-  const statusFilter = $("#tenant-status-filter");
   const rows = $("#tenant-rows");
   const empty = $("#tenant-empty");
   const toast = $("#tenant-toast");
@@ -295,28 +294,37 @@ export function init(container, ctx) {
 
   const isArrears = tenant => tenant.balance > 0;
 
-  const renderStats = () => {
+  
+const renderStats = () => {
 
-    $("#tenant-total").textContent =
-      String(tenants.length).padStart(2, "0");
+  const countStatus = status =>
+    tenants.filter(t => t.status === status).length;
 
-    $("#tenant-active").textContent =
-      String(tenants.filter(t => t.status === "Active").length)
-        .padStart(2, "0");
+  const countArrears =
+    tenants.filter(isArrears).length;
 
-    $("#tenant-expiring").textContent =
-      String(tenants.filter(t => t.status === "Expiring").length)
-        .padStart(2, "0");
+  $("#tenant-total").textContent =
+    String(tenants.length).padStart(2, "0");
 
-    $("#tenant-arrears").textContent =
-      String(tenants.filter(isArrears).length)
-        .padStart(2, "0");
+  $("#tenant-active").textContent =
+    String(countStatus("Active")).padStart(2, "0");
 
-    $("#tab-all").textContent = tenants.length;
+  $("#tenant-expiring").textContent =
+    String(countStatus("Expiring")).padStart(2, "0");
 
-    $("#tenant-arrears-total").textContent =
-      money(tenants.reduce((sum, t) => sum + t.balance, 0));
-  };
+  $("#tenant-arrears").textContent =
+    String(countArrears).padStart(2, "0");
+
+  $("#tab-all").textContent = tenants.length;
+  $("#tab-active").textContent = countStatus("Active");
+  $("#tab-expiring").textContent = countStatus("Expiring");
+  $("#tab-pending").textContent = countStatus("Pending");
+  $("#tab-ended").textContent = countStatus("Ended");
+  $("#tab-arrears").textContent = countArrears;
+
+  $("#tenant-arrears-total").textContent =
+    money(tenants.reduce((sum, t) => sum + t.balance, 0));
+};
 
 
   /* =========================================
@@ -345,24 +353,19 @@ export function init(container, ctx) {
         propertyFilter.value === "all" ||
         t.property === propertyFilter.value;
 
-      const matchesStatus =
-        statusFilter.value === "all" ||
-        t.status === statusFilter.value;
-
       const matchesTab =
-        activeTab === "all" ||
-        (
-          activeTab === "arrears"
-            ? isArrears(t)
-            : t.status === activeTab
-        );
-
-      return (
-        matchesSearch &&
-        matchesProperty &&
-        matchesStatus &&
-        matchesTab
+      activeTab === "all" ||
+      (
+        activeTab === "arrears"
+          ? isArrears(t)
+          : t.status === activeTab
       );
+
+    return (
+      matchesSearch &&
+      matchesProperty &&
+      matchesTab
+    );
     });
   };
 
@@ -713,8 +716,6 @@ export function init(container, ctx) {
 
     propertyFilter.value = "all";
 
-    statusFilter.value = "all";
-
     activeTab = "all";
 
     moduleRoot.querySelectorAll("[data-tenant-tab]").forEach(button => {
@@ -1043,8 +1044,6 @@ export function init(container, ctx) {
 
   propertyFilter.addEventListener("change", onFilter);
 
-  statusFilter.addEventListener("change", onFilter);
-
   container.querySelector(".tenant-tabs")
     .addEventListener("click", onTab);
 
@@ -1086,11 +1085,9 @@ export function init(container, ctx) {
 
   return () => {
 
-    search.removeEventListener("input", onSearch);
+   search.removeEventListener("input", onSearch);
 
     propertyFilter.removeEventListener("change", onFilter);
-
-    statusFilter.removeEventListener("change", onFilter);
 
     container.querySelector(".tenant-tabs")
       .removeEventListener("click", onTab);
