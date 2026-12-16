@@ -1,6 +1,12 @@
 // VAAL Central Booking System
 // Demo module: localStorage persistence, no live OTA/API connection.
 
+import {
+  DEMO_PROPERTIES,
+  DEMO_UNITS,
+  DEMO_BOOKING_GUESTS
+} from '../../js/demo-data.js';
+
 export function init(container, ctx) {
   const $ = selector => container.querySelector(selector);
 
@@ -41,23 +47,13 @@ export function init(container, ctx) {
     })[char]
   );
 
-  const properties = [
-    {
-      id: 'P001',
-      name: 'Green Valley Residences',
-      units: ['A-101', 'A-102', 'A-204', 'A-305']
-    },
-    {
-      id: 'P002',
-      name: 'Seaside Apartments',
-      units: ['B-101', 'B-102', 'B-203', 'B-301']
-    },
-    {
-      id: 'P003',
-      name: 'Urban Nest Suites',
-      units: ['C-101', 'C-202', 'C-301', 'C-402']
-    }
-  ];
+ const properties = DEMO_PROPERTIES.map(property => ({
+  id: property.id,
+  name: property.name,
+  units: DEMO_UNITS
+    .filter(unit => unit.propertyId === property.id)
+    .map(unit => unit.number)
+}));
 
   const makeBooking = (
     id, guest, property, unit, start, end,
@@ -116,10 +112,22 @@ export function init(container, ctx) {
   ];
 
 
-  
+  const guestById = Object.fromEntries(
+  DEMO_BOOKING_GUESTS.map(guest => [guest.id, guest])
+);
+
+const bookingsWithGuestDetails = demoBookings.map(booking => {
+  const guest = guestById[booking.id];
+
+  return {
+    ...booking,
+    email: guest?.email || '',
+    phone: guest?.phone || ''
+  };
+});
 
 
-  const STORAGE_KEY = 'vaal.demo.bookings.v1';
+  const STORAGE_KEY = 'vaal.demo.bookings.v2';
 
   let bookings = [];
 
@@ -128,7 +136,7 @@ export function init(container, ctx) {
     bookings = saved ? JSON.parse(saved) : demoBookings;
     if (!Array.isArray(bookings)) bookings = demoBookings;
   } catch {
-    bookings = demoBookings;
+    bookings = bookingsWithGuestDetails;
   }
 
 

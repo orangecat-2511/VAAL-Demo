@@ -3,202 +3,54 @@
    Vanilla JavaScript
 ========================================= */
 
-const seedTenants = [
-  {
-    id: "TNT-0241",
-    name: "Amara Njeri",
-    email: "amara.njeri@example.com",
-    phone: "+254 712 345 810",
-    property: "Riverside Court",
-    unit: "A-204",
-    landlord: "Riverside Holdings Ltd.",
-    start: "2026-02-01",
-    end: "2027-01-31",
-    rent: 85000,
-    deposit: 85000,
-    balance: 0,
-    status: "Active",
-    kyc: "Verified",
+import {
+  DEMO_TENANTS,
+  getProperty,
+  getLandlord
+} from '../../js/demo-data.js';
+
+const seedTenants = DEMO_TENANTS.map(tenant => {
+  const property = getProperty(tenant.propertyId);
+  const landlord = getLandlord(tenant.landlordId);
+
+  return {
+    id: tenant.id,
+    name: tenant.name,
+    email: tenant.email,
+    phone: tenant.phone,
+
+    property: property?.name || 'Unassigned property',
+    propertyId: tenant.propertyId,
+    unit: tenant.unit,
+
+    landlord: landlord?.name || 'Unassigned landlord',
+    landlordId: tenant.landlordId,
+
+    start: tenant.start,
+    end: tenant.end,
+
+    rent: tenant.rent,
+    deposit: tenant.deposit,
+    balance: tenant.balance,
+
+    status: tenant.status === 'Expired'
+      ? 'Ended'
+      : tenant.status,
+
+    kyc: tenant.kyc,
+
     docs: [
-      ["National ID", "Verified"],
-      ["Tenancy agreement", "On file"],
-      ["Move-in inspection", "On file"]
+      ['National ID', tenant.kyc === 'Verified' ? 'Verified' : 'Pending review'],
+      ['Tenancy agreement', 'On file'],
+      ['Move-in inspection', 'On file']
     ],
+
     activity: [
-      ["Rent payment recorded", "01 Dec 2026"],
-      ["Move-in inspection completed", "01 Feb 2026"]
+      ['Tenant record loaded', 'VAAL demonstration data'],
+      ['Property allocation confirmed', property?.name || 'Pending']
     ]
-  },
-  {
-    id: "TNT-0240",
-    name: "Daniel Mwangi",
-    email: "daniel.mwangi@example.com",
-    phone: "+254 722 410 993",
-    property: "The Olive Residences",
-    unit: "B-108",
-    landlord: "Olive Property Partners",
-    start: "2025-07-01",
-    end: "2026-12-31",
-    rent: 112000,
-    deposit: 112000,
-    balance: 56000,
-    status: "Expiring",
-    kyc: "Verified",
-    docs: [
-      ["National ID", "Verified"],
-      ["Tenancy agreement", "On file"]
-    ],
-    activity: [
-      ["Lease renewal reminder prepared", "10 Dec 2026"],
-      ["Part payment recorded", "05 Dec 2026"]
-    ]
-  },
-  {
-    id: "TNT-0239",
-    name: "Faith Wanjiku",
-    email: "faith.wanjiku@example.com",
-    phone: "+254 701 662 140",
-    property: "Parkview Apartments",
-    unit: "C-301",
-    landlord: "Parkview Estates Ltd.",
-    start: "2026-04-15",
-    end: "2027-04-14",
-    rent: 74000,
-    deposit: 74000,
-    balance: 148000,
-    status: "Active",
-    kyc: "Pending review",
-    docs: [
-      ["National ID", "Pending review"],
-      ["Tenancy agreement", "On file"]
-    ],
-    activity: [
-      ["Payment reminder prepared", "12 Dec 2026"],
-      ["Tenant record created", "15 Apr 2026"]
-    ]
-  },
-  {
-    id: "TNT-0238",
-    name: "Peter Otieno",
-    email: "peter.otieno@example.com",
-    phone: "+254 733 205 118",
-    property: "Westlands Heights",
-    unit: "D-502",
-    landlord: "Westlands Residential Ltd.",
-    start: "2026-01-01",
-    end: "2026-12-31",
-    rent: 96000,
-    deposit: 96000,
-    balance: 0,
-    status: "Expiring",
-    kyc: "Verified",
-    docs: [
-      ["National ID", "Verified"],
-      ["Tenancy agreement", "On file"],
-      ["Move-in inspection", "On file"]
-    ],
-    activity: [
-      ["Lease expiry follow-up scheduled", "08 Dec 2026"],
-      ["Rent payment recorded", "01 Dec 2026"]
-    ]
-  },
-  {
-    id: "TNT-0237",
-    name: "Grace Kamau",
-    email: "grace.kamau@example.com",
-    phone: "+254 714 550 284",
-    property: "Riverside Court",
-    unit: "A-106",
-    landlord: "Riverside Holdings Ltd.",
-    start: "2026-06-01",
-    end: "2027-05-31",
-    rent: 78000,
-    deposit: 78000,
-    balance: 0,
-    status: "Active",
-    kyc: "Verified",
-    docs: [
-      ["National ID", "Verified"],
-      ["Tenancy agreement", "On file"]
-    ],
-    activity: [
-      ["Rent payment recorded", "02 Dec 2026"]
-    ]
-  },
-  {
-    id: "TNT-0236",
-    name: "Brian Kiptoo",
-    email: "brian.kiptoo@example.com",
-    phone: "+254 725 110 472",
-    property: "The Olive Residences",
-    unit: "B-212",
-    landlord: "Olive Property Partners",
-    start: "2026-11-01",
-    end: "2027-10-31",
-    rent: 92000,
-    deposit: 92000,
-    balance: 0,
-    status: "Active",
-    kyc: "Verified",
-    docs: [
-      ["National ID", "Verified"],
-      ["Tenancy agreement", "On file"]
-    ],
-    activity: [
-      ["Tenancy commenced", "01 Nov 2026"],
-      ["Move-in inspection completed", "01 Nov 2026"]
-    ]
-  },
-  {
-    id: "TNT-0235",
-    name: "Lydia Achieng",
-    email: "lydia.achieng@example.com",
-    phone: "+254 710 900 611",
-    property: "Parkview Apartments",
-    unit: "C-115",
-    landlord: "Parkview Estates Ltd.",
-    start: "2026-10-01",
-    end: "2027-09-30",
-    rent: 68000,
-    deposit: 68000,
-    balance: 34000,
-    status: "Active",
-    kyc: "Verified",
-    docs: [
-      ["National ID", "Verified"],
-      ["Tenancy agreement", "On file"]
-    ],
-    activity: [
-      ["Part payment recorded", "03 Dec 2026"],
-      ["Payment reminder prepared", "11 Dec 2026"]
-    ]
-  },
-  {
-    id: "TNT-0234",
-    name: "Samuel Maina",
-    email: "samuel.maina@example.com",
-    phone: "+254 799 340 226",
-    property: "Riverside Court",
-    unit: "A-011",
-    landlord: "Riverside Holdings Ltd.",
-    start: "2025-01-01",
-    end: "2026-10-31",
-    rent: 65000,
-    deposit: 65000,
-    balance: 0,
-    status: "Ended",
-    kyc: "Verified",
-    docs: [
-      ["National ID", "Verified"],
-      ["Tenancy agreement", "On file"],
-      ["Move-out inspection", "On file"]
-    ],
-    activity: [
-      ["Move-out inspection completed", "31 Oct 2026"],
-      ["Tenancy closed", "31 Oct 2026"]
-    ]
-  }
-];
+  };
+});
 
 /* =========================================
    FORMATTING HELPERS
