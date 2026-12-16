@@ -81,38 +81,43 @@ export function init(container, ctx) {
     commission
   });
 
+
   const demoBookings = [
     makeBooking(
-      'VA-1001', 'Ananya Sharma', 'P001', 'A-101',
+      'VA-1001', 'Zanele Dlamini', 'P001', 'A-101',
       -2, 2, 'Airbnb', 'Checked-in', 'Paid',
       'In progress', 18500, 1850
     ),
     makeBooking(
-      'VA-1002', 'Rahul Mehta', 'P002', 'B-102',
+      'VA-1002', 'Thabo Mokoena', 'P002', 'B-102',
       1, 5, 'Booking.com', 'Confirmed', 'Paid',
       'Pending', 24000, 2400
     ),
     makeBooking(
-      'VA-1003', 'Priya Nair', 'P001', 'A-204',
+      'VA-1003', 'Nia Okafor', 'P001', 'A-204',
       3, 7, 'Direct', 'Confirmed', 'Pending',
-      32000, 0
+      'Pending', 32000, 0
     ),
     makeBooking(
-      'VA-1004', 'Arjun Kapoor', 'P003', 'C-202',
+      'VA-1004', 'Kwame Mensah', 'P003', 'C-202',
       5, 9, 'Airbnb', 'Confirmed', 'Partially paid',
-      28000, 2800
+      'Pending', 28000, 2800
     ),
     makeBooking(
-      'VA-1005', 'Meera Iyer', 'P002', 'B-203',
+      'VA-1005', 'Amina Diallo', 'P002', 'B-203',
       -5, -2, 'Booking.com', 'Confirmed', 'Paid',
-      16500, 1650
+      'Pending', 16500, 1650
     ),
     makeBooking(
-      'VA-1006', 'Karan Malhotra', 'P003', 'C-301',
+      'VA-1006', 'Tunde Adeyemi', 'P003', 'C-301',
       0, 3, 'Direct', 'Confirmed', 'Paid',
-      21000, 0
+      'Pending', 21000, 0
     )
   ];
+
+
+  
+
 
   const STORAGE_KEY = 'vaal.demo.bookings.v1';
 
@@ -125,6 +130,36 @@ export function init(container, ctx) {
   } catch {
     bookings = demoBookings;
   }
+
+
+
+  // Update existing demo guest names without touching tenants.
+  const demoGuestNames = {
+    'VA-1001': 'Zanele Dlamini',
+    'VA-1002': 'Thabo Mokoena',
+    'VA-1003': 'Nia Okafor',
+    'VA-1004': 'Kwame Mensah',
+    'VA-1005': 'Amina Diallo',
+    'VA-1006': 'Tunde Adeyemi'
+  };
+
+  let demoNamesUpdated = false;
+
+  bookings = bookings.map(booking => {
+    const newName = demoGuestNames[booking.id];
+
+    if (newName && booking.guest !== newName) {
+      demoNamesUpdated = true;
+      return { ...booking, guest: newName };
+    }
+
+    return booking;
+  });
+
+  if (demoNamesUpdated) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+  }
+
 
   const save = () => {
     try {
