@@ -1,1 +1,232 @@
-/* Scope every rule: [data-module="finance"] .your-class { } */
+[data-module="finance"] .fin-workspace{font-family:Manrope,Arial,sans-serif;color:var(--color-text,#262626);min-width:0;display:grid;gap:18px;padding:clamp(12px,2vw,26px);background:var(--color-page,#f7f7f4)}
+
+[data-module="finance"] .fin-workspace *{box-sizing:border-box}
+
+[data-module="finance"] .fin-head,[data-module="finance"] .fin-actions,[data-module="finance"] .fin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+[data-module="finance"] .fin-head h1{font-size:clamp(24px,3vw,34px);margin:5px 0;color:#171717;letter-spacing:-.04em}
+
+[data-module="finance"] .fin-head p,[data-module="finance"] .fin-muted{color:#737373;font-size:13px;margin:4px 0}
+
+[data-module="finance"] .fin-eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:#737373}
+
+[data-module="finance"] .fin-workspace button,[data-module="finance"] .fin-workspace input,[data-module="finance"] .fin-workspace select,[data-module="finance"] .fin-workspace textarea{font:inherit;font-size:13px;border:1px solid #deded8;border-radius:8px;padding:10px 12px;background:white;color:#262626;min-width:0}
+
+[data-module="finance"] .fin-workspace button{cursor:pointer;font-weight:700;min-height:40px}
+
+[data-module="finance"] .fin-workspace button:hover{border-color:#8b873c;background:#fffbea}
+
+[data-module="finance"] .fin-workspace button:focus-visible,[data-module="finance"] .fin-workspace input:focus-visible,[data-module="finance"] .fin-workspace select:focus-visible{outline:2px solid #887500;outline-offset:2px}
+
+[data-module="finance"] .fin-workspace .fin-primary{background:#f5d000;border-color:#f5d000;color:#171717}
+
+[data-module="finance"] .fin-notice{background:#fff9d9;border:1px solid #eee4a8;border-radius:8px;padding:12px;font-size:11px;font-weight:700}
+
+[data-module="finance"] .fin-tabs {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0 10px;
+    border-bottom: 1px solid #e4e4df;
+    scrollbar-width: thin;
+    scrollbar-color: #c5c5bf transparent;
+    -webkit-overflow-scrolling: touch;
+}
+
+[data-module="finance"] .fin-workspace .fin-tabs button {
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: max-content;
+    white-space: nowrap;
+    background: transparent;
+    border-color: transparent;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+[data-module="finance"] .fin-workspace .fin-tabs button[aria-selected="true"] {
+    background: #303525;
+    color: white;
+}
+
+[data-module="finance"] .fin-tabs::-webkit-scrollbar {
+    height: 5px;
+}
+
+[data-module="finance"] .fin-tabs::-webkit-scrollbar-thumb {
+    background: #c5c5bf;
+    border-radius: 10px;
+}
+
+[data-module="finance"] .fin-tabs::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+[data-module="finance"] .fin-content{display:grid;gap:16px;min-width:0}
+
+[data-module="finance"] .fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
+
+[data-module="finance"] .fin-workspace .fin-kpi{text-align:left;display:grid;gap:8px;padding:18px;background:white;border:1px solid #ecece8;border-radius:12px;box-shadow:0 2px 5px #17171706}
+
+[data-module="finance"] .fin-kpi strong{font-size:clamp(19px,2vw,26px);letter-spacing:-.04em;overflow-wrap:anywhere}
+
+[data-module="finance"] .fin-kpi span{color:#737373;font-size:12px}
+
+[data-module="finance"] .fin-panel{background:white;border:1px solid #ecece8;border-radius:12px;padding:18px;min-width:0;display:grid;gap:14px}
+
+[data-module="finance"] .fin-panel h2,[data-module="finance"] .fin-panel h3{margin:0;font-size:17px}
+
+[data-module="finance"] .fin-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+
+[data-module="finance"] .fin-table-wrap{overflow:auto;max-width:100%}
+
+[data-module="finance"] .fin-table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+
+[data-module="finance"] .fin-table th{text-align:left;color:#737373;background:#f7f7f4;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+
+[data-module="finance"] .fin-table td,[data-module="finance"] .fin-table th{padding:12px 10px;border-bottom:1px solid #ecece8}
+
+[data-module="finance"] .fin-table tr:hover td{background:#fffdf2}
+
+[data-module="finance"] .fin-pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f0f0eb;font-weight:700;font-size:11px}
+
+[data-module="finance"] .fin-pill.good{background:#e6f3e9;color:#21643b}
+
+[data-module="finance"] .fin-pill.bad{background:#fce7e7;color:#a22d2d}
+
+[data-module="finance"] .fin-pill.wait{background:#fff1c7;color:#795600}
+
+[data-module="finance"] .fin-workspace .fin-bar{display:grid;grid-template-columns:minmax(100px,1fr) 1.5fr auto;align-items:center;gap:10px;text-align:left;border:0;padding:8px 0;width:100%;background:transparent;font-size:12px}
+
+[data-module="finance"] .fin-track{height:12px;background:#efefe9;border-radius:4px;overflow:hidden}
+
+[data-module="finance"] .fin-fill{display:block;height:100%;background:#f5d000;border-radius:4px}
+
+[data-module="finance"] .fin-dialog{border:1px solid #ecece8;border-radius:16px;padding:0;width:min(650px,94vw);max-height:85vh;color:#262626;box-shadow:0 20px 80px #0003}
+
+[data-module="finance"] .fin-dialog::backdrop{background:#17171788}
+
+[data-module="finance"] .fin-form{display:grid;gap:16px;padding:24px;overflow:auto}
+
+[data-module="finance"] .fin-form h2{margin:0;font-size:22px}
+
+[data-module="finance"] .fin-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+
+[data-module="finance"] .fin-form label {
+    display: grid;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+[data-module="finance"] .fin-form textarea{min-height:75px;resize:vertical}
+
+[data-module="finance"] .fin-detail{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}
+
+[data-module="finance"] .fin-detail div{border-bottom:1px solid #ecece8;padding:8px;overflow-wrap:anywhere}
+
+[data-module="finance"] .fin-toast{position:sticky;bottom:12px;justify-self:end;background:#303525;color:white;padding:12px;border-radius:8px;z-index:5;font-size:13px}
+
+[data-module="finance"] .fin-toast:empty{display:none}
+
+[data-module="finance"] .fin-empty{padding:25px;text-align:center;color:#737373}
+
+/* Finance header controls */
+
+[data-module="finance"] .fin-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Hide the Display currency heading */
+
+[data-module="finance"] .fin-actions label {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+}
+
+[data-module="finance"] .fin-actions label > span {
+    display: none;
+}
+
+/* Equal height and alignment */
+
+[data-module="finance"] .fin-actions select,
+[data-module="finance"] .fin-actions button {
+    height: 52px;
+    min-height: 52px;
+    box-sizing: border-box;
+    margin: 0;
+    font-size: 13px;
+    line-height: normal;
+    border-radius: 8px;
+    padding: 10px 16px;
+}
+
+[data-module="finance"] .fin-actions select {
+    min-width: 100px;
+    font-weight: 700;
+}
+
+[data-module="finance"] .fin-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+@media(max-width:600px) {
+    [data-module="finance"] .fin-workspace {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    [data-module="finance"] .fin-panel {
+        padding: 12px;
+    }
+
+    [data-module="finance"] .fin-actions {
+        justify-content: flex-start;
+    }
+
+    [data-module="finance"] .fin-detail {
+        grid-template-columns: 1fr;
+    }
+
+    [data-module="finance"] .fin-bar {
+        grid-template-columns: 1fr 1fr auto;
+    }
+}
+
+@media print {
+    [data-module="finance"] .fin-tabs,
+    [data-module="finance"] .fin-actions,
+    [data-module="finance"] .fin-toolbar,
+    [data-module="finance"] .fin-toast {
+        display: none !important;
+    }
+
+    [data-module="finance"] .fin-table-wrap {
+        overflow: visible;
+    }
+
+    [data-module="finance"] .fin-panel {
+        break-inside: avoid;
+    }
+}
