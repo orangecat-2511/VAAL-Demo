@@ -2,7 +2,9 @@ import { NAV, MORE, ICONS } from './config.js';
 import { loadModule } from './router.js';
 import { initHeader, headerHTML, closePops } from './components/header.js';
 import { mountAssistant } from './components/ai-assistant.js';
-import { initDevicePreview } from './components/device-preview.js';
+import { getSession, endSession } from './auth.js';
+
+const session = getSession();
 
 const embed = new URLSearchParams(location.search).has('embed');
 
@@ -41,11 +43,11 @@ app.innerHTML = `
         </nav>
 
         <div class="me">
-            <span class="avatar" aria-hidden="true">VA</span>
+            <span class="avatar" id="me-av" aria-hidden="true"></span>
 
             <div>
-                <b>VAAL Administrator</b>
-                <small>Super Admin</small>
+                <b id="me-name"></b>
+                <small id="me-role"></small>
             </div>
         </div>
 
@@ -217,6 +219,19 @@ document.addEventListener('keydown', e => {
     }
 });
 
+document.getElementById('me-av').textContent = session.initials;
+document.getElementById('me-name').textContent = session.name;
+document.getElementById('me-role').textContent = session.title;
+document.getElementById('pf-av').textContent = session.initials;
+document.getElementById('pf-name').textContent = session.name;
+document.getElementById('pf-role').textContent = session.title;
+
+document.getElementById('signout').onclick = () => {
+    endSession();
+    location.hash = '';
+    location.reload();
+};
+
 const ai = mountAssistant(app);
 
 initHeader(app);
@@ -273,5 +288,3 @@ async function route() {
 addEventListener('hashchange', route);
 
 route();
-
-if (!embed) initDevicePreview();

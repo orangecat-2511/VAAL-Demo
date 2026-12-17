@@ -22,5 +22,10 @@ Edit only `pages/<id>/` (dashboard, properties, bookings, tenants, landlords, fi
 5. Use tokens from `css/tokens.css`; reuse `.btn`, `.link`, `.ph` from `components.css`.
 New top-level modules: add to `NAV` in `js/config.js` and create the folder.
 
+## Login (demo)
+`js/main.js` is the entry point. It shows the login flow (`js/components/login.js`, `css/login.css`) and loads `js/app.js` only after sign-in.
+Flow: pick a role (Administrator, Landlord, Property Manager, Tenant) -> "Send OTP" -> enter the dummy code **123456** -> "Logged in successfully" -> workspace.
+Roles, sample accounts and the dummy OTP live in `js/auth.js`. The session is a flag in `sessionStorage` (cleared when the tab closes). "Sign out" is in the profile menu. Nothing is sent or verified on a server.
+
 ## Notes
-All content, notifications and AI replies are simulated demonstration data. The device preview (`js/components/device-preview.js`) is presentation-only and removable.
+All content, notifications and AI replies are simulated demonstration data. The device preview (`js/components/device-preview.js`) is presentation-only and removable (it is started from `js/main.js`).
