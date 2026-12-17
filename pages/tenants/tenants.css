@@ -853,6 +853,18 @@
   min-width: 0;
 }
 
+[data-module="tenants"] .tenant-phone-control {
+  display: grid;
+  grid-template-columns: minmax(125px, 0.9fr) minmax(0, 1.5fr);
+  gap: 7px;
+  width: 100%;
+}
+
+[data-module="tenants"] .tenant-phone-control select,
+[data-module="tenants"] .tenant-phone-control input {
+  min-width: 0;
+}
+
 [data-module="tenants"] .tenant-field input:focus,
 [data-module="tenants"] .tenant-field select:focus {
   outline: 2px solid rgba(245, 208, 0, .35);
