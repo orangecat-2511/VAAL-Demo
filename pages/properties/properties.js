@@ -166,6 +166,22 @@ const opts = (items, value) =>
   }).join('');
 
 
+// Maintenance requests raised through the role portals (shared storage).
+function tenantRequests(unit) {
+  try {
+    const all = JSON.parse(localStorage.getItem('vaal.maintenance.v1') || '[]');
+    return all
+      .filter(m => m.propertyId === unit.propertyId && m.unit === unit.number)
+      .map(m => ({
+        title: `${m.id} · ${m.title}${m.escalated ? ' (escalated to Administrator)' : ''}`,
+        date: String(m.createdAt || '').slice(0, 10),
+        details: `${m.status} · ${m.priority} priority · ${m.description}`
+      }));
+  } catch {
+    return [];
+  }
+}
+
 /* SHARED DEMO DATA */
 
 function seed() {
@@ -298,6 +314,8 @@ function seed() {
   return { properties, units };
 }
 
+// Shared with the role portals.
+export { seed as seedPortfolio };
 
 export function init(container, ctx) {
   const root = container.querySelector('.pu-workspace');
@@ -716,7 +734,7 @@ try {
       <div class="pu-card">
         <h3>${esc(key[0].toUpperCase() + key.slice(1))}</h3>
 
-        ${(r[key] || []).map(a => `
+        ${[...(r[key] || []), ...(key === 'maintenance' ? tenantRequests(r) : [])].map(a => `
           <article>
             <strong>${esc(a.title)}</strong>
             <p>${esc(a.date)} · ${esc(a.details)}</p>

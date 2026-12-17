@@ -1,6 +1,9 @@
-import { SUGGEST, ICONS } from '../config.js';
+import { SUGGEST_BY_ROLE, ICONS } from '../config.js';
+import { getSession } from '../auth.js';
+import { scopedAssistantReply } from '../access.js';
 
-const KEY = 'vaal.ai.v2';
+// Chat history is kept per user so one role never sees another role's questions.
+const baseKey = 'vaal.ai.v2';
 
 const WELCOME = "Hello! I'm VAAL Intelligence. How can I assist you with your workspace today?";
 
@@ -20,6 +23,13 @@ const REPLIES = [
 ];
 
 export function mountAssistant(root) {
+
+    const session = getSession();
+    const KEY = session && session.role !== 'administrator'
+        ? `${baseKey}.${session.userId}`
+        : baseKey;
+    const SUGGEST = SUGGEST_BY_ROLE[session?.role] || SUGGEST_BY_ROLE.administrator;
+
 
     root.insertAdjacentHTML('beforeend', `
 
@@ -157,11 +167,16 @@ export function mountAssistant(root) {
 
             typing.remove();
 
+            // Scoped roles answer only from records they are allowed to see.
+            const scoped = scopedAssistantReply(getSession(), q);
+
             const hit = REPLIES.find(
                 ([re]) => re.test(q.toLowerCase())
             );
 
-            const t = hit
+            const t = scoped
+                ? 'Simulated response: ' + scoped
+                : hit
                 ? hit[1]
                 : 'Simulated response: this demonstration only has predefined answers. Try one of the suggested questions.';
 

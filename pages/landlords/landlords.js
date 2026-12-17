@@ -267,7 +267,7 @@ export function init(container, ctx) {
     window.location.hash = '#/finance';
   }
 
-  const log = (action, user = 'Super Admin') => {
+  const log = (action, user = 'Administrator') => {
     db.audit.unshift({
       action,
       user,

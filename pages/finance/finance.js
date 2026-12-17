@@ -188,6 +188,9 @@ function seed() {
   };
 }
 
+// Shared with the role portals so tenants and landlords read the same seed.
+export { seed as seedFinance };
+
 export function init(container, ctx) {
 
   let db;
@@ -327,7 +330,7 @@ export function init(container, ctx) {
       id: id('AUD'),
       date: new Date().toISOString(),
       action,
-      actor: 'Super Admin (demo)'
+      actor: 'Administrator (demo)'
     });
 
     try {
@@ -4953,7 +4956,7 @@ entries += detailItem(
 
       r.approvedDate = today();
 
-      r.approvedBy = 'Super Admin (demo)';
+      r.approvedBy = 'Administrator (demo)';
 
       if (kind === 'remittances') {
 

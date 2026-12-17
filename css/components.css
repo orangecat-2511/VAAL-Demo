@@ -28,3 +28,7 @@
 .sheet a.active{font-weight:700}
 
 .pop-foot{padding:var(--space-3) var(--space-4);border-top:1px solid var(--color-border)}
+
+/* Shown briefly when a route is not permitted for the signed-in role. */
+.access-denied { margin: var(--space-4) var(--content-padding) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-danger); border-radius: var(--radius-md); background: #FEF2F2; color: #991B1B; font-size: var(--text-sm); font-weight: 600; }
+.access-denied[hidden] { display: none; }
