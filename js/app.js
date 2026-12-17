@@ -1,10 +1,15 @@
 import { NAV, MORE, ICONS } from './config.js';
-import { loadModule } from './router.js';
+import { loadModule, unloadModule } from './router.js';
 import { initHeader, headerHTML, closePops } from './components/header.js';
 import { mountAssistant } from './components/ai-assistant.js';
-import { getSession, endSession } from './auth.js';
+import { getSession, endSession, canAccess, landingFor } from './auth.js';
 
 const session = getSession();
+
+// Only the modules this role may open are shown in the menus.
+const allowed = id => canAccess(session.role, id);
+const navItems = NAV.filter(n => allowed(n.id));
+const moreIds = MORE.filter(allowed);
 
 const embed = new URLSearchParams(location.search).has('embed');
 
@@ -39,8 +44,13 @@ app.innerHTML = `
         </div>
 
         <nav class="nav" aria-label="Primary">
-            ${NAV.map(link).join('')}
+            ${navItems.map(link).join('')}
         </nav>
+
+        <button class="side-out" type="button" data-signout data-tip="Sign out">
+            ${ICONS.logout}
+            <span>Sign out</span>
+        </button>
 
         <div class="me">
             <span class="avatar" id="me-av" aria-hidden="true"></span>
@@ -77,6 +87,11 @@ app.innerHTML = `
 
             ${headerHTML}
 
+            <button class="icon-btn" type="button" data-signout
+                    aria-label="Sign out" title="Sign out">
+                ${ICONS.logout}
+            </button>
+
         </header>
 
         <main class="content" id="view" tabindex="-1"></main>
@@ -90,17 +105,19 @@ app.innerHTML = `
             Home
         </a>
 
+        ${allowed('properties') ? `
         <a href="#/properties" data-id="properties">
             ${ICONS.prop}
             Properties
-        </a>
+        </a>` : ''}
 
+        ${allowed('bookings') ? `
         <a href="#/bookings" data-id="bookings">
             ${ICONS.book}
             Bookings
-        </a>
+        </a>` : ''}
 
-        <button type="button" id="more-btn"
+        <button type="button" id="more-btn" ${moreIds.length ? '' : 'hidden'}
                 aria-haspopup="dialog" aria-expanded="false">
             ${ICONS.more}
             More
@@ -115,7 +132,7 @@ app.innerHTML = `
 
         <h2>More</h2>
 
-        ${MORE.map(id => NAV.find(n => n.id === id))
+        ${moreIds.map(id => NAV.find(n => n.id === id))
             .map(n => `
                 <a href="${n.route}" data-id="${n.id}">
                     ${ICONS[n.icon]}
@@ -226,11 +243,13 @@ document.getElementById('pf-av').textContent = session.initials;
 document.getElementById('pf-name').textContent = session.name;
 document.getElementById('pf-role').textContent = session.title;
 
-document.getElementById('signout').onclick = () => {
-    endSession();
-    location.hash = '';
-    location.reload();
-};
+document.querySelectorAll('[data-signout]').forEach(b => {
+    b.onclick = () => {
+        endSession();
+        location.hash = '';
+        location.reload();
+    };
+});
 
 const ai = mountAssistant(app);
 
@@ -238,8 +257,45 @@ initHeader(app);
 
 const ctx = {
     ai,
-    go: r => (location.hash = r)
+    // Navigating to a page this role can't open lands on its own start page.
+    go: r => {
+        const id = String(r).replace(/^#\//, '').split('/')[0];
+        location.hash = allowed(id) ? r : `#/${landingFor(session.role)}`;
+    }
 };
+
+function restricted(item) {
+    const home = NAV.find(n => n.id === landingFor(session.role));
+
+    document.getElementById('title').textContent = 'Access restricted';
+    document.title = 'Access restricted · VAAL Management Suite';
+
+    document.querySelectorAll('[data-id]').forEach(a => {
+        a.classList.remove('active');
+        a.removeAttribute('aria-current');
+    });
+
+    moreBtn.classList.remove('active');
+    closePops();
+    more(false);
+
+    unloadModule(view);
+
+    view.innerHTML = `
+        <div class="ph">
+            <h2>Access restricted</h2>
+            <p></p>
+            <p style="margin-top:var(--space-5)"><a class="btn" href="${home.route}"></a></p>
+        </div>
+    `;
+
+    view.querySelector('p').textContent =
+        `The ${session.title} role doesn't include ${item.label}.`;
+
+    view.querySelector('.btn').textContent = `Go to ${home.label}`;
+
+    window.scrollTo(0, 0);
+}
 
 async function route() {
 
@@ -252,6 +308,10 @@ async function route() {
     if (!item) {
         location.replace('#/home');
         return;
+    }
+
+    if (!allowed(item.id)) {
+        return restricted(item);
     }
 
     document.getElementById('title').textContent = item.title;

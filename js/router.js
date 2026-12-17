@@ -11,6 +11,26 @@ function cleanModuleHTML(html) {
     );
 }
 
+// Clears the current module (used when a role may not open the requested page).
+export function unloadModule(container) {
+    token++;
+
+    if (cleanup) {
+        try {
+            cleanup();
+        } catch (e) {
+            console.warn(e);
+        }
+
+        cleanup = null;
+    }
+
+    cssEl?.remove();
+    cssEl = null;
+
+    delete container.dataset.module;
+}
+
 export async function loadModule(id, container, ctx) {
     const mine = ++token;
 

@@ -1,4 +1,5 @@
 import { NAV, ICONS } from '../config.js';
+import { getSession, canAccess } from '../auth.js';
 const pops = [];
 export function closePops(except) { pops.forEach(p => { if (p.el !== except) { p.el.hidden = true; p.btn.setAttribute('aria-expanded', 'false'); } }); }
 function register(btn, el, onOpen) {
@@ -10,7 +11,7 @@ export function initHeader(root, go) {
   const $ = s => root.querySelector(s);
   // Search (module names only)
   const sIn = $('#search-in'), sList = $('#search-list');
-  const render = q => { const r = NAV.filter(n => (n.label + ' ' + n.title).toLowerCase().includes(q.toLowerCase()));
+  const render = q => { const role = getSession()?.role; const r = NAV.filter(n => canAccess(role, n.id) && (n.label + ' ' + n.title).toLowerCase().includes(q.toLowerCase()));
     sList.innerHTML = r.length ? r.map(n => `<li><a href="${n.route}">${n.label}</a></li>`).join('') : '<li class="empty">No matching modules</li>'; };
   register($('#search-btn'), $('#search-pop'), () => { sIn.value = ''; render(''); sIn.focus(); });
   sIn.addEventListener('input', () => render(sIn.value));
@@ -36,4 +37,4 @@ export const headerHTML = `
  </ul></div></div>
 <div class="pop-wrap"><button class="icon-btn" id="profile-btn" aria-label="Profile" aria-expanded="false" aria-haspopup="true">${ICONS.user}</button>
  <div class="pop" id="profile-pop" hidden><div class="profile-card"><span class="avatar" id="pf-av"></span><div><b id="pf-name"></b><small id="pf-role"></small><span class="tag" style="margin:6px 0 0">Demo account</span></div></div>
- <div class="pop-foot"><button class="link" id="signout" type="button">Sign out</button></div></div></div>`;
+ <div class="pop-foot"><button class="link" data-signout type="button">Sign out</button></div></div></div>`;

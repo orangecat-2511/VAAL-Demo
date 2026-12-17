@@ -1,4 +1,4 @@
-/* Demo login flow. Loaded globally; every rule is scoped under .auth. */
+/* Demo login flow (.auth rules) plus the sign-out controls at the bottom. */
 
 .auth {
   min-height: 100vh;
@@ -164,3 +164,21 @@ body:not(.embed) .auth-main { padding-top: 72px; }
   .otp input { height: 50px; font-size: 20px; }
 }
 body.is-login #ai-btn { display: none; }
+
+/* Sign-out controls (sidebar + top bar) */
+.sidebar .side-out {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 11px 12px; margin: 0 0 var(--space-3);
+  border: 0; border-radius: var(--radius-sm); background: none;
+  color: inherit; font-weight: 500; text-align: left;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.sidebar .side-out:hover { background: #262626; color: #fff; }
+.bottom-nav [hidden] { display: none !important; }
+@media (min-width: 901px) {
+  .collapsed .side-out span { display: none; }
+  .collapsed .side-out { justify-content: center; padding-inline: 0; }
+}
+@media (max-width: 900px) {
+  .topbar > .icon-btn[data-signout] { flex-shrink: 0; }
+}
