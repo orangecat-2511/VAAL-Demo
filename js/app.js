@@ -43,9 +43,12 @@ if (!session) {
 
 // Role-specific navigation.
 
-const NAV = navFor(session.role);
+const ROUTES = navFor(session.role);
 
-const MORE_ITEMS = moreFor(session.role);
+const NAV = ROUTES.filter(n => n.id !== 'profile');
+
+const MORE_ITEMS = moreFor(session.role)
+    .filter(n => n.id !== 'profile');
 
 const BOTTOM_ITEMS = (BOTTOM[session.role] || [])
     .map(id => NAV.find(n => n.id === id))
@@ -504,7 +507,7 @@ async function route() {
         .slice(2)
         .split('/')[0];
 
-    const item = NAV.find(n => n.id === id);
+    const item = ROUTES.find(n => n.id === id);
 
     // Reject routes that do not belong to this role.
 

@@ -119,11 +119,17 @@ export function initHeader(root, NAV) {
     });
 
     // Profile.
+register(
+    $('#profile-btn'),
+    $('#profile-pop')
+);
 
-    register(
-        $('#profile-btn'),
-        $('#profile-pop')
-    );
+const profileLink = $('#profile-link');
+
+profileLink.hidden = !canAccess(
+    getSession()?.role,
+    'profile'
+);
 
     document.addEventListener('click', () =>
         closePops()
@@ -270,16 +276,11 @@ export const headerHTML = `
         </div>
 
         <div class="pop-foot">
-
-            <button
-                class="link"
-                data-signout
-                type="button"
-            >
-                Sign out
-            </button>
-
-        </div>
+    <a class="link" id="profile-link" href="#/profile" hidden>
+        My Profile
+    </a>
+    <button class="link" data-signout type="button">Sign out</button>
+</div>
 
     </div>
 
