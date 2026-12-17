@@ -7,9 +7,9 @@ import {
   DEMO_BOOKING_GUESTS
 } from '../../js/demo-data.js';
 
-export function init(container, ctx) {
-  const $ = selector => container.querySelector(selector);
-
+// Demo booking seed, shared with the role portals so that every workspace
+// starts from the same records when Central Booking has not been opened yet.
+export function buildDemoBookings() {
   const today = new Date();
 
   const dateString = date => {
@@ -24,36 +24,6 @@ export function init(container, ctx) {
     result.setDate(result.getDate() + days);
     return result;
   };
-
-  const todayString = dateString(today);
-
-  const formatDate = value => {
-    if (!value) return '—';
-
-    return new Date(`${value}T00:00:00`).toLocaleDateString(
-      'en-IN',
-      { day: '2-digit', month: 'short', year: 'numeric' }
-    );
-  };
-
-  const escapeHTML = value => String(value ?? '').replace(
-    /[&<>"']/g,
-    char => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    })[char]
-  );
-
- const properties = DEMO_PROPERTIES.map(property => ({
-  id: property.id,
-  name: property.name,
-  units: DEMO_UNITS
-    .filter(unit => unit.propertyId === property.id)
-    .map(unit => unit.number)
-}));
 
   const makeBooking = (
     id, guest, property, unit, start, end,
@@ -111,6 +81,58 @@ export function init(container, ctx) {
     )
   ];
 
+  return demoBookings;
+}
+
+export function init(container, ctx) {
+  const $ = selector => container.querySelector(selector);
+
+  const today = new Date();
+
+  const dateString = date => {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  };
+
+  const addDays = (date, days) => {
+    const result = new Date(date);
+    result.setDate(result.getDate() + days);
+    return result;
+  };
+
+  const todayString = dateString(today);
+
+  const formatDate = value => {
+    if (!value) return '—';
+
+    return new Date(`${value}T00:00:00`).toLocaleDateString(
+      'en-IN',
+      { day: '2-digit', month: 'short', year: 'numeric' }
+    );
+  };
+
+  const escapeHTML = value => String(value ?? '').replace(
+    /[&<>"']/g,
+    char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]
+  );
+
+ const properties = DEMO_PROPERTIES.map(property => ({
+  id: property.id,
+  name: property.name,
+  units: DEMO_UNITS
+    .filter(unit => unit.propertyId === property.id)
+    .map(unit => unit.number)
+}));
+
+  const demoBookings = buildDemoBookings();
 
   const guestById = Object.fromEntries(
   DEMO_BOOKING_GUESTS.map(guest => [guest.id, guest])

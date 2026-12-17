@@ -1,4 +1,4 @@
-# VAAL Management Suite: Super Admin frontend demo
+# VAAL Management Suite: role-based frontend demo
 HTML, CSS and vanilla JS only. No build step.
 
 ## Run
@@ -21,6 +21,14 @@ Edit only `pages/<id>/` (dashboard, properties, bookings, tenants, landlords, fi
 4. Nested routes (e.g. `#/properties/42`) load the same module; read `location.hash` in `init` and listen to `hashchange` (remove it in cleanup).
 5. Use tokens from `css/tokens.css`; reuse `.btn`, `.link`, `.ph` from `components.css`.
 New top-level modules: add to `NAV` in `js/config.js` and create the folder.
+
+## Roles and access (demo)
+Four roles: Administrator (the former Super Admin), Property Manager, Landlord, Tenant.
+- `js/access.js` is the single place for roles, the capability matrix, per-manager permission flags (`vaal.access.v1`), scoped data reads and every guarded write.
+- `js/config.js` holds the navigation per role; `js/app.js` refuses routes the role does not have; `js/router.js` only loads the original `pages/` modules for the Administrator.
+- `portals/landlord`, `portals/tenant`, `portals/manager` each have their own HTML, CSS and JS. They read and write the same storage keys as the Administrator modules.
+- Maintenance requests use one new shared key, `vaal.maintenance.v1`, and are shown to the Administrator in Properties & Units > unit > Maintenance.
+- All checks run in the browser. They are demonstration controls, not production security; production enforcement needs a backend.
 
 ## Login (demo)
 `js/main.js` is the entry point. It shows the login flow (`js/components/login.js`, `css/login.css`) and loads `js/app.js` only after sign-in.

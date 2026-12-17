@@ -1,0 +1,448 @@
+/* Tenant portal — scoped styles */
+
+[data-module="tenant-portal"] .tp-page {
+    max-width: 1240px;
+    margin: 0 auto;
+    color: var(--color-text);
+}
+
+[data-module="tenant-portal"] .tp-page *,
+[data-module="tenant-portal"] .tp-page *::before,
+[data-module="tenant-portal"] .tp-page *::after {
+    box-sizing: border-box;
+}
+
+/* Page heading */
+
+[data-module="tenant-portal"] .tp-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    flex-wrap: wrap;
+}
+
+[data-module="tenant-portal"] .tp-eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+}
+
+[data-module="tenant-portal"] h1 {
+    margin: 0;
+    font-size: var(--text-page-title);
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--color-ink);
+}
+
+[data-module="tenant-portal"] .tp-sub {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+}
+
+/* Notices */
+
+[data-module="tenant-portal"] .tp-notice {
+    background: #FFF9DB;
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-5);
+    font-size: var(--text-sm);
+}
+
+/* Dashboard cards */
+
+[data-module="tenant-portal"] .tp-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    margin-bottom: var(--space-6);
+}
+
+[data-module="tenant-portal"] .tp-stat,
+[data-module="tenant-portal"] .tp-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+}
+
+[data-module="tenant-portal"] .tp-stat small {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+}
+
+[data-module="tenant-portal"] .tp-stat strong {
+    display: block;
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+}
+
+[data-module="tenant-portal"] .tp-stat span {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+}
+
+[data-module="tenant-portal"] .tp-card {
+    margin-bottom: var(--space-5);
+}
+
+[data-module="tenant-portal"] .tp-card h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-ink);
+}
+
+[data-module="tenant-portal"] .tp-card h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-base);
+    font-weight: 800;
+}
+
+[data-module="tenant-portal"] .tp-two {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* Tables */
+
+[data-module="tenant-portal"] .tp-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+[data-module="tenant-portal"] table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    min-width: 640px;
+}
+
+[data-module="tenant-portal"] th {
+    text-align: left;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--color-text-muted);
+    font-weight: 700;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+}
+
+[data-module="tenant-portal"] td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+[data-module="tenant-portal"] tr:last-child td {
+    border-bottom: 0;
+}
+
+[data-module="tenant-portal"] td.num,
+[data-module="tenant-portal"] th.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Status badges — corrected */
+
+[data-module="tenant-portal"] .tp-page .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+
+    width: max-content;
+    height: auto;
+
+    min-width: 0;
+    min-height: 0;
+
+    max-width: none;
+    max-height: none;
+
+    aspect-ratio: auto;
+    flex: 0 0 auto;
+
+    padding: 4px 10px;
+    margin: 0;
+
+    border-radius: 999px;
+
+    font-size: var(--text-xs);
+    font-weight: 700;
+    line-height: 1.2;
+
+    white-space: nowrap;
+    vertical-align: middle;
+
+    background: #ECECE8;
+    color: var(--color-text);
+}
+
+[data-module="tenant-portal"] .tp-page .pill.ok {
+    background: #DCFCE7;
+    color: var(--color-success);
+}
+
+[data-module="tenant-portal"] .tp-page .pill.warn {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+[data-module="tenant-portal"] .tp-page .pill.bad {
+    background: #FEE2E2;
+    color: var(--color-danger);
+}
+
+[data-module="tenant-portal"] .tp-page .pill.info {
+    background: #DBEAFE;
+    color: var(--color-info);
+}
+
+[data-module="tenant-portal"] .tp-page .pill.mute {
+    background: #ECECE8;
+    color: var(--color-text-muted);
+}
+
+/* Empty states and inputs */
+
+[data-module="tenant-portal"] .tp-empty {
+    color: var(--color-text-muted);
+    padding: var(--space-4) 0;
+    margin: 0;
+}
+
+[data-module="tenant-portal"] .tp-input {
+    width: 100%;
+    max-width: 320px;
+    height: 40px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+/* Property and tenancy details */
+
+[data-module="tenant-portal"] .tp-props {
+    display: grid;
+    gap: var(--space-5);
+}
+
+[data-module="tenant-portal"] .tp-prop-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+[data-module="tenant-portal"] .tp-meta {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    margin: var(--space-4) 0;
+}
+
+[data-module="tenant-portal"] .tp-meta small {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+[data-module="tenant-portal"] .tp-meta b {
+    font-weight: 700;
+}
+
+/* Progress bars */
+
+[data-module="tenant-portal"] .tp-bar {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--color-border);
+    overflow: hidden;
+}
+
+[data-module="tenant-portal"] .tp-bar i {
+    display: block;
+    height: 100%;
+    background: var(--color-olive);
+}
+
+/* Expandable details */
+
+[data-module="tenant-portal"] details summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: var(--space-2) 0;
+}
+
+/* Information details */
+
+[data-module="tenant-portal"] .tp-dl {
+    display: grid;
+    grid-template-columns: minmax(120px, 200px) 1fr;
+    gap: var(--space-3) var(--space-4);
+    margin: 0;
+}
+
+[data-module="tenant-portal"] .tp-dl dt {
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+[data-module="tenant-portal"] .tp-dl dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Activity feed */
+
+[data-module="tenant-portal"] .tp-feed {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+[data-module="tenant-portal"] .tp-feed li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+[data-module="tenant-portal"] .tp-feed li:last-child {
+    border-bottom: 0;
+}
+
+[data-module="tenant-portal"] .tp-feed small {
+    display: block;
+    color: var(--color-text-muted);
+}
+
+/* Forms */
+
+[data-module="tenant-portal"] .tp-form {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 640px;
+}
+
+[data-module="tenant-portal"] .tp-form label {
+    display: grid;
+    gap: var(--space-1);
+    font-weight: 700;
+    font-size: var(--text-sm);
+}
+
+[data-module="tenant-portal"] .tp-form input,
+[data-module="tenant-portal"] .tp-form select,
+[data-module="tenant-portal"] .tp-form textarea {
+    width: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-weight: 400;
+}
+
+[data-module="tenant-portal"] .tp-form textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+/* Buttons */
+
+[data-module="tenant-portal"] .tp-btn {
+    justify-self: start;
+    height: 42px;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-brand);
+    color: var(--color-ink);
+    font-weight: 800;
+}
+
+[data-module="tenant-portal"] .tp-btn:hover {
+    filter: brightness(.96);
+}
+
+/* Form validation */
+
+[data-module="tenant-portal"] .tp-error {
+    color: var(--color-danger);
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Maintenance requests */
+
+[data-module="tenant-portal"] .tp-req {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    margin-bottom: var(--space-3);
+}
+
+[data-module="tenant-portal"] .tp-req header {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+[data-module="tenant-portal"] .tp-req p {
+    margin: var(--space-2) 0;
+}
+
+/* Maintenance activity log */
+
+[data-module="tenant-portal"] .tp-log {
+    margin: var(--space-2) 0 0;
+    padding-left: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+}
+
+/* Responsive layout */
+
+@media (max-width: 720px) {
+
+    [data-module="tenant-portal"] h1 {
+        font-size: 22px;
+    }
+
+    [data-module="tenant-portal"] .tp-dl {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    [data-module="tenant-portal"] .tp-dl dt {
+        margin-top: var(--space-3);
+    }
+
+    [data-module="tenant-portal"] .tp-two {
+        grid-template-columns: 1fr;
+    }
+}

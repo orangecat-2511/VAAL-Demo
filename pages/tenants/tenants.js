@@ -58,6 +58,9 @@ const seedTenants = DEMO_TENANTS.map(tenant => {
   };
 });
 
+// Shared with the role portals.
+export { seedTenants };
+
 /* =========================================
    FORMATTING HELPERS
 ========================================= */

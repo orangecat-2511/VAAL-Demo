@@ -1,64 +1,153 @@
-import { NAV, MORE, ICONS } from './config.js';
-import { loadModule, unloadModule } from './router.js';
-import { initHeader, headerHTML, closePops } from './components/header.js';
-import { mountAssistant } from './components/ai-assistant.js';
-import { getSession, endSession, canAccess, landingFor } from './auth.js';
+import {
+    ICONS,
+    navFor,
+    moreFor,
+    BOTTOM,
+    DEFAULT_ROUTE,
+    ALL_ROUTE_IDS
+} from './config.js';
+
+import {
+    loadModule,
+    unloadModule
+} from './router.js';
+
+import {
+    initHeader,
+    headerHTML,
+    closePops
+} from './components/header.js';
+
+import {
+    mountAssistant
+} from './components/ai-assistant.js';
+
+import {
+    getSession,
+    endSession,
+    canAccess
+} from './auth.js';
+
+// Validate the initial session.
 
 const session = getSession();
 
-// Only the modules this role may open are shown in the menus.
-const allowed = id => canAccess(session.role, id);
-const navItems = NAV.filter(n => allowed(n.id));
-const moreIds = MORE.filter(allowed);
+if (!session) {
+    endSession();
 
-const embed = new URLSearchParams(location.search).has('embed');
+    location.hash = '';
+    location.reload();
 
-if (embed) document.body.classList.add('embed');
+    throw new Error('No active session');
+}
+
+// Role-specific navigation.
+
+const NAV = navFor(session.role);
+
+const MORE_ITEMS = moreFor(session.role);
+
+const BOTTOM_ITEMS = (BOTTOM[session.role] || [])
+    .map(id => NAV.find(n => n.id === id))
+    .filter(Boolean);
+
+const allowed = id =>
+    canAccess(session.role, id);
+
+// Device preview.
+
+const embed = new URLSearchParams(
+    location.search
+).has('embed');
+
+if (embed) {
+    document.body.classList.add('embed');
+}
 
 const app = document.getElementById('app');
 
 const link = n => `
-    <a href="${n.route}" data-id="${n.id}" data-tip="${n.label}">
+    <a
+        href="${n.route}"
+        data-id="${n.id}"
+        data-tip="${n.label}"
+    >
         ${ICONS[n.icon]}
+
         <span>${n.label}</span>
     </a>
 `;
 
 app.innerHTML = `
+
 <div class="shell" id="shell">
 
-    <aside class="sidebar" id="sidebar" aria-label="Main sidebar">
+    <aside
+        class="sidebar"
+        id="sidebar"
+        aria-label="Main sidebar"
+    >
 
-        <button class="sidebar-close" id="drawer-close"
-                type="button" aria-label="Close menu">
+        <button
+            class="sidebar-close"
+            id="drawer-close"
+            type="button"
+            aria-label="Close menu"
+        >
             ${ICONS.close}
         </button>
 
         <div class="logo">
+
             <span class="logo-mark">V</span>
 
             <div class="logo-text">
-                <span class="logo-name">VAAL</span>
-                <span class="logo-subtitle">REAL ESTATE · PML</span>
+
+                <span class="logo-name">
+                    VAAL
+                </span>
+
+                <span class="logo-subtitle">
+                    REAL ESTATE · PML
+                </span>
+
             </div>
+
         </div>
 
         <nav class="nav" aria-label="Primary">
-            ${navItems.map(link).join('')}
+
+            ${NAV.map(link).join('')}
+
         </nav>
 
-        <button class="side-out" type="button" data-signout data-tip="Sign out">
+        <button
+            class="side-out"
+            type="button"
+            data-signout
+            data-tip="Sign out"
+        >
             ${ICONS.logout}
+
             <span>Sign out</span>
         </button>
 
         <div class="me">
-            <span class="avatar" id="me-av" aria-hidden="true"></span>
+
+            <span
+                class="avatar"
+                id="me-av"
+                aria-hidden="true"
+            ></span>
 
             <div>
+
                 <b id="me-name"></b>
+
                 <small id="me-role"></small>
+
             </div>
+
         </div>
 
     </aside>
@@ -67,78 +156,107 @@ app.innerHTML = `
 
         <header class="topbar">
 
-            <button class="icon-btn menu-btn" id="menu"
-                    type="button" aria-label="Open menu"
-                    aria-controls="sidebar">
+            <button
+                class="icon-btn menu-btn"
+                id="menu"
+                type="button"
+                aria-label="Open menu"
+                aria-controls="sidebar"
+            >
                 ${ICONS.menu}
             </button>
 
-            <button class="icon-btn" id="collapse-btn"
-                    type="button" aria-label="Collapse sidebar"
-                    aria-pressed="false">
+            <button
+                class="icon-btn"
+                id="collapse-btn"
+                type="button"
+                aria-label="Collapse sidebar"
+                aria-pressed="false"
+            >
                 ${ICONS.panel}
             </button>
 
             <div class="logo-mobile">
+
                 <span class="logo-mark">V</span>
+
             </div>
 
             <h1 id="title">Workspace</h1>
 
             ${headerHTML}
 
-            <button class="icon-btn" type="button" data-signout
-                    aria-label="Sign out" title="Sign out">
-                ${ICONS.logout}
-            </button>
-
         </header>
 
-        <main class="content" id="view" tabindex="-1"></main>
+        <div
+            class="access-denied"
+            id="denied"
+            role="alert"
+            hidden
+        ></div>
+
+        <main
+            class="content"
+            id="view"
+            tabindex="-1"
+        ></main>
 
     </div>
 
-    <nav class="bottom-nav" aria-label="Mobile navigation">
+    <nav
+        class="bottom-nav"
+        aria-label="Mobile navigation"
+    >
 
-        <a href="#/home" data-id="home">
-            ${ICONS.home}
-            Home
-        </a>
+        ${BOTTOM_ITEMS.map(n => `
+            <a href="${n.route}" data-id="${n.id}">
 
-        ${allowed('properties') ? `
-        <a href="#/properties" data-id="properties">
-            ${ICONS.prop}
-            Properties
-        </a>` : ''}
+                ${ICONS[n.icon]}
 
-        ${allowed('bookings') ? `
-        <a href="#/bookings" data-id="bookings">
-            ${ICONS.book}
-            Bookings
-        </a>` : ''}
+                ${n.short || n.label}
 
-        <button type="button" id="more-btn" ${moreIds.length ? '' : 'hidden'}
-                aria-haspopup="dialog" aria-expanded="false">
+            </a>
+        `).join('')}
+
+        <button
+            type="button"
+            id="more-btn"
+            ${MORE_ITEMS.length ? '' : 'hidden'}
+            aria-haspopup="dialog"
+            aria-expanded="false"
+        >
             ${ICONS.more}
+
             More
         </button>
 
     </nav>
 
-    <div class="sheet-back" id="more-back" hidden></div>
+    <div
+        class="sheet-back"
+        id="more-back"
+        hidden
+    ></div>
 
-    <div class="sheet" id="more-sheet"
-         role="dialog" aria-label="More modules" hidden>
+    <div
+        class="sheet"
+        id="more-sheet"
+        role="dialog"
+        aria-label="More modules"
+        hidden
+    >
 
         <h2>More</h2>
 
-        ${moreIds.map(id => NAV.find(n => n.id === id))
-            .map(n => `
-                <a href="${n.route}" data-id="${n.id}">
-                    ${ICONS[n.icon]}
-                    ${n.label}
-                </a>
-            `).join('')}
+        ${MORE_ITEMS.map(n => `
+            <a href="${n.route}" data-id="${n.id}">
+
+                ${ICONS[n.icon]}
+
+                ${n.label}
+
+            </a>
+        `).join('')}
 
     </div>
 
@@ -148,12 +266,18 @@ app.innerHTML = `
 const shell = document.getElementById('shell');
 const view = document.getElementById('view');
 
-const collapseBtn = document.getElementById('collapse-btn');
+const collapseBtn =
+    document.getElementById('collapse-btn');
+
+// Sidebar collapse.
 
 const setCollapsed = c => {
     shell.classList.toggle('collapsed', c);
 
-    collapseBtn.setAttribute('aria-pressed', c);
+    collapseBtn.setAttribute(
+        'aria-pressed',
+        c
+    );
 
     collapseBtn.setAttribute(
         'aria-label',
@@ -161,28 +285,45 @@ const setCollapsed = c => {
     );
 
     try {
-        localStorage.setItem('vaal.collapsed', c ? '1' : '0');
+        localStorage.setItem(
+            'vaal.collapsed',
+            c ? '1' : '0'
+        );
     } catch {}
 };
 
 let stored = '0';
 
 try {
-    stored = localStorage.getItem('vaal.collapsed');
+    stored = localStorage.getItem(
+        'vaal.collapsed'
+    );
 } catch {}
 
 setCollapsed(stored === '1');
 
 collapseBtn.onclick = () =>
-    setCollapsed(!shell.classList.contains('collapsed'));
+    setCollapsed(
+        !shell.classList.contains('collapsed')
+    );
+
+// Mobile sidebar drawer.
 
 const drawer = on => {
-    shell.classList.toggle('drawer-open', on);
+    shell.classList.toggle(
+        'drawer-open',
+        on
+    );
 
     if (on) {
-        document.getElementById('drawer-close').focus();
+        document
+            .getElementById('drawer-close')
+            .focus();
+
     } else if (shell.dataset.d) {
-        document.getElementById('menu').focus();
+        document
+            .getElementById('menu')
+            .focus();
     }
 
     shell.dataset.d = on ? '1' : '';
@@ -190,17 +331,23 @@ const drawer = on => {
 
 document.getElementById('menu').onclick = () => {
     closePops();
+
     drawer(true);
 };
 
-document.getElementById('drawer-close').onclick = () =>
-    drawer(false);
+document.getElementById('drawer-close').onclick =
+    () => drawer(false);
 
 shell.addEventListener('click', e => {
-    if (e.target === shell || e.target.closest('.nav a')) {
+    if (
+        e.target === shell ||
+        e.target.closest('.nav a')
+    ) {
         drawer(false);
     }
 });
+
+// Mobile More menu.
 
 const sheet = document.getElementById('more-sheet');
 const back = document.getElementById('more-back');
@@ -209,15 +356,19 @@ const moreBtn = document.getElementById('more-btn');
 const more = on => {
     sheet.hidden = back.hidden = !on;
 
-    moreBtn.setAttribute('aria-expanded', on);
+    moreBtn.setAttribute(
+        'aria-expanded',
+        on
+    );
 
     if (on) {
-        sheet.querySelector('a').focus();
+        sheet.querySelector('a')?.focus();
     }
 };
 
 moreBtn.onclick = () => {
     closePops();
+
     more(sheet.hidden);
 };
 
@@ -236,111 +387,206 @@ document.addEventListener('keydown', e => {
     }
 });
 
-document.getElementById('me-av').textContent = session.initials;
-document.getElementById('me-name').textContent = session.name;
-document.getElementById('me-role').textContent = session.title;
-document.getElementById('pf-av').textContent = session.initials;
-document.getElementById('pf-name').textContent = session.name;
-document.getElementById('pf-role').textContent = session.title;
+// Display the signed-in user's identity.
+
+document.getElementById('me-av').textContent =
+    session.initials;
+
+document.getElementById('me-name').textContent =
+    session.name;
+
+document.getElementById('me-role').textContent =
+    session.title;
+
+document.getElementById('pf-av').textContent =
+    session.initials;
+
+document.getElementById('pf-name').textContent =
+    session.name;
+
+document.getElementById('pf-role').textContent =
+    session.title;
+
+// Sign out from any existing logout control.
 
 document.querySelectorAll('[data-signout]').forEach(b => {
     b.onclick = () => {
+        unloadModule(view);
+
         endSession();
+
         location.hash = '';
+
         location.reload();
     };
 });
 
+// AI assistant and header.
+
 const ai = mountAssistant(app);
 
-initHeader(app);
+initHeader(app, NAV);
+
+// Access denied notification.
+
+const deniedEl = document.getElementById('denied');
+
+let deniedTimer;
+
+function showDenied(message) {
+    deniedEl.textContent = message;
+
+    deniedEl.hidden = false;
+
+    clearTimeout(deniedTimer);
+
+    deniedTimer = setTimeout(() => {
+        deniedEl.hidden = true;
+    }, 6000);
+}
+
+// Shared module context.
 
 const ctx = {
     ai,
-    // Navigating to a page this role can't open lands on its own start page.
+
+    session,
+
     go: r => {
-        const id = String(r).replace(/^#\//, '').split('/')[0];
-        location.hash = allowed(id) ? r : `#/${landingFor(session.role)}`;
+        const id = String(r)
+            .replace(/^#\//, '')
+            .split('/')[0];
+
+        if (allowed(id)) {
+            location.hash = r;
+
+        } else {
+            showDenied(
+                'Access denied: your role does not have access to that page.'
+            );
+
+            location.hash =
+                DEFAULT_ROUTE[session.role];
+        }
     }
 };
 
-function restricted(item) {
-    const home = NAV.find(n => n.id === landingFor(session.role));
-
-    document.getElementById('title').textContent = 'Access restricted';
-    document.title = 'Access restricted · VAAL Management Suite';
-
-    document.querySelectorAll('[data-id]').forEach(a => {
-        a.classList.remove('active');
-        a.removeAttribute('aria-current');
-    });
-
-    moreBtn.classList.remove('active');
-    closePops();
-    more(false);
-
-    unloadModule(view);
-
-    view.innerHTML = `
-        <div class="ph">
-            <h2>Access restricted</h2>
-            <p></p>
-            <p style="margin-top:var(--space-5)"><a class="btn" href="${home.route}"></a></p>
-        </div>
-    `;
-
-    view.querySelector('p').textContent =
-        `The ${session.title} role doesn't include ${item.label}.`;
-
-    view.querySelector('.btn').textContent = `Go to ${home.label}`;
-
-    window.scrollTo(0, 0);
-}
+// Route handling.
 
 async function route() {
 
-    const id = (location.hash || '#/home')
+    // Revalidate authentication on every navigation.
+
+    const activeSession = getSession();
+
+    if (
+        !activeSession ||
+        activeSession.role !== session.role ||
+        activeSession.userId !== session.userId
+    ) {
+        unloadModule(view);
+
+        endSession();
+
+        location.hash = '';
+
+        location.reload();
+
+        return;
+    }
+
+    ctx.session = activeSession;
+
+    const id = (
+        location.hash ||
+        DEFAULT_ROUTE[session.role]
+    )
         .slice(2)
         .split('/')[0];
 
     const item = NAV.find(n => n.id === id);
 
-    if (!item) {
-        location.replace('#/home');
+    // Reject routes that do not belong to this role.
+
+    if (!item || !allowed(id)) {
+
+        if (
+            id &&
+            id !== 'home' &&
+            ALL_ROUTE_IDS.has(id)
+        ) {
+            showDenied(
+                'Access denied: your role does not have access to that page. You have been redirected to your workspace.'
+            );
+        }
+
+        location.replace(
+            DEFAULT_ROUTE[session.role]
+        );
+
         return;
     }
 
-    if (!allowed(item.id)) {
-        return restricted(item);
-    }
+    document.getElementById('title').textContent =
+        item.title;
 
-    document.getElementById('title').textContent = item.title;
+    document.title =
+        `${item.title} · VAAL Management Suite`;
 
-    document.title = `${item.title} · VAAL Management Suite`;
+    // Update active navigation items.
 
     document.querySelectorAll('[data-id]').forEach(a => {
 
         const on = a.dataset.id === item.id;
 
-        a.classList.toggle('active', on);
+        a.classList.toggle(
+            'active',
+            on
+        );
 
-        on
-            ? a.setAttribute('aria-current', 'page')
-            : a.removeAttribute('aria-current');
+        if (on) {
+            a.setAttribute(
+                'aria-current',
+                'page'
+            );
 
+        } else {
+            a.removeAttribute(
+                'aria-current'
+            );
+        }
     });
 
     moreBtn.classList.toggle(
         'active',
-        MORE.includes(item.id)
+        MORE_ITEMS.some(n => n.id === item.id)
     );
 
     closePops();
+
     more(false);
 
     ctx.item = item;
 
-    await loadModule(item.id, view, ctx);
+    // Load the correct workspace.
+
+    if (item.portal) {
+
+        await loadModule(
+            `${item.portal}-portal`,
+            view,
+            ctx,
+            `portals/${item.portal}/${item.portal}`
+        );
+
+    } else {
+
+        await loadModule(
+            item.id,
+            view,
+            ctx
+        );
+    }
 
     window.scrollTo(0, 0);
 }

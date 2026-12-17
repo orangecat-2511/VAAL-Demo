@@ -1,6 +1,7 @@
 // Demo login: choose role -> request OTP -> verify dummy OTP -> "logged in successfully".
 import { ICONS } from '../config.js';
 import { ROLES, getRole, DEMO_OTP, startSession } from '../auth.js';
+import { findIdentity } from '../access.js';
 
 const ICON = {
   ...ICONS,
@@ -99,6 +100,15 @@ export function mountLogin(root, onDone) {
       const ok = /^\S+@\S+\.\S+$/.test(v) || v.replace(/\D/g, '').length >= 8;
       if (!ok) {
         err.textContent = 'Enter a valid email address or mobile number.';
+        err.hidden = false;
+        ident.setAttribute('aria-invalid', 'true');
+        ident.focus();
+        return;
+      }
+      // Only an identifier that belongs to an existing record of the chosen
+      // role can continue (no arbitrary e-mail reaches landlord/tenant data).
+      if (!findIdentity(state.role, v)) {
+        err.textContent = `That ${getRole(state.role).label.toLowerCase()} account was not found. Use the pre-filled demo account, or an email/mobile registered in VAAL.`;
         err.hidden = false;
         ident.setAttribute('aria-invalid', 'true');
         ident.focus();
@@ -219,6 +229,7 @@ export function mountLogin(root, onDone) {
   /* ---------- Step 3: success ---------- */
   function stepSuccess() {
     const session = startSession(state.role, state.identifier);
+    if (!session) return stepRole();
     show(`
       <div class="ok" aria-hidden="true">${ICON.check}</div>
       <h2>Logged in successfully</h2>
