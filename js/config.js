@@ -95,13 +95,21 @@ export const NAV = [
         icon: 'land'
     },
     {
-        id: 'finance',
-        label: 'Finance',
-        short: 'Finance',
-        title: 'Finance',
-        route: '#/finance',
-        icon: 'fin'
-    }
+    id: 'finance',
+    label: 'Finance',
+    short: 'Finance',
+    title: 'Finance',
+    route: '#/finance',
+    icon: 'fin'
+},
+{
+    id: 'profile',
+    label: 'My Profile',
+    short: 'Profile',
+    title: 'My Profile',
+    route: '#/profile',
+    icon: 'user'
+}
 ];
 
 export const MORE = [
