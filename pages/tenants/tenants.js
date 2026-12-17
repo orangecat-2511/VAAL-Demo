@@ -1,3 +1,9 @@
+import {
+  getCountries,
+  getCountryCallingCode,
+  parsePhoneNumberFromString
+} from "https://esm.sh/libphonenumber-js@1.13.18/max";
+
 /* =========================================
    VAAL PML — TENANTS MODULE
    Vanilla JavaScript
@@ -116,6 +122,33 @@ export function init(container, ctx) {
 
   // All selectors now search the complete module.
   const $ = selector => moduleRoot.querySelector(selector);
+    // Populate the international phone country selector.
+  const phoneCountry = $("#tenant-phone-country");
+
+  const countryNames = new Intl.DisplayNames(["en"], {
+    type: "region"
+  });
+
+  const countries = getCountries()
+    .map(code => ({
+      code,
+      name: countryNames.of(code),
+      callingCode: getCountryCallingCode(code)
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+    phoneCountry.innerHTML = countries
+    .map(country => `
+      <option
+        value="${country.code}"
+        ${country.code === "KE" ? "selected" : ""}
+      >
+        ${country.name} (+${country.callingCode})
+      </option>
+    `)
+    .join("");
+
+  phoneCountry.value = "KE";
 
 
   /* =========================================
@@ -1000,6 +1033,21 @@ const renderStats = () => {
 
     const data = new FormData(form);
 
+        // Validate the phone number using the selected country.
+    const parsedPhone = parsePhoneNumberFromString(
+      String(data.get("phone")).trim(),
+      {
+        defaultCountry: phoneCountry.value,
+        extract: false
+      }
+    );
+
+    if (!parsedPhone || !parsedPhone.isValid()) {
+      showToast("Please enter a valid phone number for the selected country.");
+      form.elements.phone.focus();
+      return;
+    }
+
     const start = data.get("start");
 
     const end = data.get("end");
@@ -1054,7 +1102,7 @@ const tenant = {
 
       email: String(data.get("email")).trim(),
 
-      phone: String(data.get("phone")).trim(),
+      phone: parsedPhone.number,
 
       property: String(data.get("property")),
 

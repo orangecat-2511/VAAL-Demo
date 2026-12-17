@@ -415,13 +415,24 @@
         </label>
 
         <label class="tenant-field">
-          Phone number
-          <input
+        Phone number
+
+        <div class="tenant-phone-control">
+            <select
+            id="tenant-phone-country"
+            aria-label="Phone country"
+            >
+            <option value="KE">Kenya (+254)</option>
+            </select>
+
+            <input
             name="phone"
             type="tel"
             required
-            placeholder="+254 7XX XXX XXX"
-          >
+            autocomplete="tel-national"
+            placeholder="Enter phone number"
+            >
+        </div>
         </label>
 
         <label class="tenant-field">
