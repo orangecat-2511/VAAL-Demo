@@ -35,4 +35,5 @@ export const headerHTML = `
   <li class="row note"><i></i><div>Module content will be integrated by each team<small>Demonstration notification · Today</small></div></li>
  </ul></div></div>
 <div class="pop-wrap"><button class="icon-btn" id="profile-btn" aria-label="Profile" aria-expanded="false" aria-haspopup="true">${ICONS.user}</button>
- <div class="pop" id="profile-pop" hidden><div class="profile-card"><span class="avatar">VA</span><div><b>VAAL Administrator</b><small>Super Admin</small><span class="tag" style="margin:6px 0 0">Demo account</span></div></div></div></div>`;
+ <div class="pop" id="profile-pop" hidden><div class="profile-card"><span class="avatar" id="pf-av"></span><div><b id="pf-name"></b><small id="pf-role"></small><span class="tag" style="margin:6px 0 0">Demo account</span></div></div>
+ <div class="pop-foot"><button class="link" id="signout" type="button">Sign out</button></div></div></div>`;
