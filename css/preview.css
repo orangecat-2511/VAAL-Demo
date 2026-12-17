@@ -1,11 +1,184 @@
-#preview-bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:200;display:flex;gap:4px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:4px}
-#preview-bar button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:8px 14px;border-radius:var(--radius-sm);font-weight:600;font-size:var(--text-xs);color:var(--color-text)}
-#preview-bar button.on{background:var(--color-ink);color:#fff}#preview-bar svg{width:16px;height:16px}
-body.embed #preview-bar{display:none}
-body:not(.embed) .shell{padding-top:0}
-body:not(.embed):not(.phone-mode) .topbar{top:0}
-body.phone-mode{background:#E4E4DF}body.phone-mode #app{display:none}
-#phone{margin:72px auto 24px;width:390px;max-width:100%;height:min(800px,calc(100vh - 96px));border:10px solid var(--color-ink);border-radius:44px;overflow:hidden;background:var(--color-surface);position:relative}
-#phone[hidden]{display:none}
-#phone iframe{width:100%;height:100%;border:0;display:block}
-@media(min-width:901px){body:not(.embed) .topbar{padding-right:calc(var(--content-padding))}}
+/* Device preview toolbar */
+
+#preview-bar {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    gap: 4px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 4px;
+}
+
+#preview-bar button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: none;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    color: var(--color-text);
+}
+
+#preview-bar button.on {
+    background: var(--color-ink);
+    color: #fff;
+}
+
+#preview-bar svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* Embedded view */
+
+body.embed #preview-bar {
+    display: none;
+}
+
+body:not(.embed) .shell {
+    padding-top: 0;
+}
+
+body:not(.embed):not(.phone-mode) .topbar {
+    top: 0;
+}
+
+
+/* Mobile preview mode */
+
+body.phone-mode {
+    background: #E4E4DF;
+}
+
+body.phone-mode #app {
+    display: none;
+}
+
+
+/* iPhone 17 Pro Max preview */
+
+#phone {
+    --phone-width: 440px;
+    --phone-height: 956px;
+    --phone-border: 6px;
+
+    --phone-scale: min(
+        1,
+        calc((100dvh - 110px) / 968px),
+        calc((100vw - 40px) / 452px)
+    );
+
+    position: fixed;
+    top: 76px;
+    left: 50%;
+
+    box-sizing: content-box;
+
+    width: var(--phone-width);
+    height: var(--phone-height);
+
+    margin: 0;
+    padding: 0;
+
+    transform:
+        translateX(-50%)
+        scale(var(--phone-scale));
+
+    transform-origin: top center;
+
+    border: var(--phone-border) solid #171717;
+    border-radius: 58px;
+
+    background: #FFFFFF;
+    overflow: hidden;
+
+    box-shadow:
+        0 0 0 2px #777873,
+        0 0 0 4px #B5B6B0,
+        0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+#phone[hidden] {
+    display: none;
+}
+
+
+/* Dynamic Island */
+
+#phone::before {
+    content: "";
+    position: absolute;
+
+    top: 11px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 124px;
+    height: 35px;
+
+    background: #080808;
+    border-radius: 24px;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+
+/* Mobile screen */
+
+#phone iframe {
+    position: absolute;
+
+    top: 52px;
+    left: 0;
+
+    width: 100%;
+    height: calc(100% - 76px);
+
+    display: block;
+    border: 0;
+
+    background: var(--color-surface);
+}
+
+
+/* Home indicator */
+
+#phone::after {
+    content: "";
+    position: absolute;
+
+    bottom: 8px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 140px;
+    height: 5px;
+
+    background: #171717;
+    border-radius: 999px;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+
+/* Desktop preview */
+
+@media (min-width: 901px) {
+
+    body:not(.embed) .topbar {
+        padding-right: calc(var(--content-padding));
+    }
+}

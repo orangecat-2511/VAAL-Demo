@@ -1,0 +1,146 @@
+[data-module="profile"] .ap-page {
+    display: grid;
+    gap: 20px;
+    color: var(--color-text);
+}
+
+[data-module="profile"] .ap-heading h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+[data-module="profile"] .ap-heading p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+[data-module="profile"] .ap-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+[data-module="profile"] .ap-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+[data-module="profile"] .ap-avatar {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-brand);
+    color: var(--color-ink);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+[data-module="profile"] .ap-identity h2 {
+    margin: 0 0 4px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+[data-module="profile"] .ap-identity p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+[data-module="profile"] .ap-badge {
+    display: inline-flex;
+    align-items: center;
+    width: max-content;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e8f5e9;
+    color: #28743b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+[data-module="profile"] .ap-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 24px 0;
+}
+
+[data-module="profile"] .ap-card h3 {
+    margin: 0 0 18px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+[data-module="profile"] .ap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+[data-module="profile"] .ap-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+[data-module="profile"] .ap-field span {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+[data-module="profile"] .ap-field strong {
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+[data-module="profile"] .ap-description {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+[data-module="profile"] .ap-permissions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+[data-module="profile"] .ap-permission {
+    padding: 8px 12px;
+    background: var(--color-page);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+
+    [data-module="profile"] .ap-card {
+        padding: 18px;
+    }
+
+    [data-module="profile"] .ap-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    [data-module="profile"] .ap-avatar {
+        width: 56px;
+        height: 56px;
+        font-size: 20px;
+    }
+
+    [data-module="profile"] .ap-identity h2 {
+        font-size: 18px;
+    }
+}
