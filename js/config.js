@@ -8,6 +8,7 @@ export const ICONS = {
   user: I('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'), menu: I('<path d="M4 6h16M4 12h16M4 18h16"/>'),
   close: I('<path d="M6 6l12 12M18 6L6 18"/>'), more: I('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'),
   sparkles: I('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'),
+  logout: I('<path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 8l-4 4 4 4M6 12h10"/>'),
   panel: I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'), send: I('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'),
 };
 export const NAV = [
